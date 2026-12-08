@@ -24,6 +24,17 @@ const files = [
   "accounts-ledger.js",
   "admin-report-cards.html",
   "admin-signup.html",
+  "super-admin-schools.html",
+  "super-admin-requests.html",
+  "super-admin-create.html",
+  "super-admin-school.html",
+  "super-admin-billing.html",
+  "super-admin-modules.html",
+  "super-admin.js",
+  "super-admin-ui.js",
+  "super-admin-base.css",
+  "super-admin.css",
+
   "admin-timetable.html",
   "fees-report.html",
   "students.html",
@@ -59,6 +70,7 @@ const files = [
   "notice-panel.js",
   "orders.html",
   "reset-password.html",
+  "set-owner-password.html",
   "vehicle-management.html",
   "generate-tc.html",
   "passed-out-students.html",
@@ -78,6 +90,8 @@ const files = [
   "schoolix-transport.js",
   "schoolix-polish.css",
   "login-neumorphic.css",
+  "applicant-status.css",
+  "applicant-status.js",
   "schoolix-portal-dark.css",
   "schoolix-polish.js",
   "admin-shell.css",
@@ -254,6 +268,15 @@ for (const file of files) {
     if (!optionalAssets.has(file)) {
       console.warn(`Skipped missing asset: ${file}`);
     }
+  }
+}
+
+// Keep a working local/ERP fallback while the showcase can also be deployed
+// independently at the configured SCHOOLIX_SHOWCASE_URL.
+if (keepWebLoader) {
+  await mkdir(path.join(out, "showcase"), { recursive: true });
+  for (const file of ["index.html", "style.css", "site.js", "config.js"]) {
+    await copyFile(path.join(root, "showcase", file), path.join(out, "showcase", file));
   }
 }
 

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Schoolix Notices</title>
-  <link rel="stylesheet" href="schoolix-polish.css">
-  <link rel="stylesheet" href="admin-shell.css?v=fast-toggle-20261105">
+  <link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
+  <link rel="stylesheet" href="admin-shell.css?v=layout-20261207">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
@@ -21,7 +22,9 @@
       --shadow: 0 18px 46px rgba(22, 33, 54, 0.11);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -76,7 +79,7 @@
       gap: 8px;
       border: 1px solid var(--line);
       background: var(--panel);
-      border-radius: 999px;
+      border-radius: 3px;
       padding: 10px 14px;
       color: var(--muted);
       font-weight: 800;
@@ -114,7 +117,9 @@
       font-weight: 900;
     }
 
-    .panel-body { padding: 20px; }
+    .panel-body {
+      padding: 20px;
+    }
 
     .form-grid {
       display: grid;
@@ -163,7 +168,10 @@
       padding: 14px;
     }
 
-    .file-box input { padding: 10px; background: #fff; }
+    .file-box input {
+      padding: 10px;
+      background: #fff;
+    }
 
     .hint {
       margin: 7px 0 0;
@@ -187,8 +195,15 @@
       transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
     }
 
-    .btn:hover { transform: translateY(-1px); }
-    .btn:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+      transform: none;
+    }
 
     .btn-primary {
       color: #fff;
@@ -249,7 +264,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border-radius: 999px;
+      border-radius: 3px;
       background: var(--primary-soft);
       color: #1d4ed8;
       padding: 6px 10px;
@@ -313,11 +328,25 @@
       font-weight: 800;
     }
 
-    .toast.show { display: block; }
-    .toast.error { background: var(--danger); }
-    .toast.success { background: var(--success); }
-    .composer-hidden .composer-panel { display: none; }
-    .composer-hidden .layout { grid-template-columns: minmax(0, 1fr); }
+    .toast.show {
+      display: block;
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    .toast.success {
+      background: var(--success);
+    }
+
+    .composer-hidden .composer-panel {
+      display: none;
+    }
+
+    .composer-hidden .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
 
     body.sx-admin-shell-enabled.sx-notices-app .page {
       padding-top: 0;
@@ -328,21 +357,40 @@
     }
 
     @media (max-width: 820px) {
-      .page { width: min(100% - 22px, 1180px); padding-top: 16px; }
-      .topbar { align-items: flex-start; flex-direction: column; }
-      .layout { grid-template-columns: 1fr; }
-      .panel-header, .panel-body { padding: 16px; }
-      .notice-head { flex-direction: column; }
+      .page {
+        width: min(100% - 22px, 1180px);
+        padding-top: 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-header,
+      .panel-body {
+        padding: 16px;
+      }
+
+      .notice-head {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
+
 <body class="sx-admin-app sx-notices-app" data-sx-title="Notices">
   <main class="page" id="pageShell">
     <header class="topbar">
       <div>
         <a class="crumb" id="backLink" href="admin-dashboard.html"><i class="fa-solid fa-arrow-left"></i> Back</a>
         <h1>Notices</h1>
-        <p class="subtitle">Publish school notices as text or PDF, choose the audience, and send an app alert instantly.</p>
+        <p class="subtitle">Publish school notices as text or PDF, choose the audience, and send an app alert instantly.
+        </p>
       </div>
       <div class="role-pill"><i class="fa-solid fa-user-shield"></i><span id="roleLabel">Loading...</span></div>
     </header>
@@ -375,7 +423,8 @@
             </div>
             <div class="file-box">
               <label for="noticeFile">Attach PDF or image</label>
-              <input id="noticeFile" type="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/gif">
+              <input id="noticeFile" type="file"
+                accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/gif">
               <p class="hint">Optional PDF/image, up to 10 MB. Files are stored securely with the notice.</p>
             </div>
             <button class="btn btn-primary" id="publishBtn" type="submit">
@@ -775,6 +824,7 @@
   </script>
   <script type="module" src="access-control.js"></script>
   <script src="schoolix-polish.js"></script>
-  <script src="admin-shell.js?v=navbar-20260721" defer></script>
+  <script src="admin-shell.js?v=layout-20261207" defer></script>
 </body>
+
 </html>

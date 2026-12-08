@@ -83,7 +83,7 @@ body.sx-login-app .form-card {
   margin: auto;
   padding: 34px 32px 28px;
   border: 5px solid #fff !important;
-  border-radius: 34px !important;
+  border-radius: 6px !important;
   background: linear-gradient(180deg, #fff 0%, #f4f7fb 100%) !important;
   box-shadow:
     0 30px 40px -24px var(--login-shadow),
@@ -293,7 +293,7 @@ body.sx-login-app .auth-gate {
 
 body.sx-login-app .auth-loader-card {
   border: 5px solid #fff;
-  border-radius: 30px;
+  border-radius: 6px;
   background: linear-gradient(180deg, #fff, #f4f7fb);
   box-shadow: 0 28px 42px -24px var(--login-shadow);
 }
@@ -355,7 +355,7 @@ body.sx-login-app.is-native-app .form-card {
   max-width: 430px !important;
   padding: 28px 24px 22px;
   border-color: #fff !important;
-  border-radius: 30px !important;
+  border-radius: 6px !important;
   background: linear-gradient(180deg, #fff 0%, #f4f7fb 100%) !important;
   box-shadow: 0 26px 38px -22px var(--login-shadow) !important;
 }
@@ -442,7 +442,7 @@ body.sx-login-app.is-native-app .download-meta {
   body.sx-login-app.is-native-app .form-card {
     padding: 24px 18px 20px;
     border-width: 4px !important;
-    border-radius: 27px !important;
+    border-radius: 6px !important;
   }
 
   body.sx-login-app .form-header {

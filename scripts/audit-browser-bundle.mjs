@@ -27,8 +27,18 @@ if (!target?.isDirectory()) {
 const failures = [];
 for (const file of (await filesIn(root)).filter((item) => browserFile.test(item))) {
   const source = await readFile(file, "utf8");
+  const relativeFile = path.relative(root, file).replaceAll("\\", "/");
   for (const check of forbidden) {
-    if (check.pattern.test(source)) failures.push(`${path.relative(root, file)} contains a ${check.label}`);
+    // The standalone showcase calls one deliberately public, JWT-free request
+    // function. Its project URL is public; no Supabase key is included.
+    let checkedSource = source;
+    if (check.label === "direct Supabase endpoint" && relativeFile === "showcase/config.js") {
+      checkedSource = source.replace(
+        /^export const REQUEST_API_URL = "https:\/\/[^\s"']+\.supabase\.co\/functions\/v1\/school-signup-requests";\s*$/m,
+        ""
+      );
+    }
+    if (check.pattern.test(checkedSource)) failures.push(`${path.relative(root, file)} contains a ${check.label}`);
   }
 }
 

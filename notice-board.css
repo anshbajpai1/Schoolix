@@ -400,7 +400,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .notice-title { margin: 1px 0 0; color: #f4f7ff; font-size: 16px; font-weight: 750; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .notice-date { margin-top: 5px; display: inline-flex; align-items: center; gap: 6px; color: var(--notice-faint); font-size: 11px; font-weight: 600; }
 .notice-date svg { width: 13px; height: 13px; }
-.notice-badge { flex: 0 0 auto; padding: 6px 9px; border-radius: 999px; background: rgba(148, 180, 255, .08); color: var(--notice-muted); font-size: 10px; font-weight: 800; white-space: nowrap; }
+.notice-badge { flex: 0 0 auto; padding: 6px 9px; border-radius: 3px; background: rgba(148, 180, 255, .08); color: var(--notice-muted); font-size: 10px; font-weight: 800; white-space: nowrap; }
 .notice-message { margin: 14px 0 0 50px; color: #b8c6dd; font-size: 13.5px; line-height: 1.68; white-space: pre-wrap; overflow-wrap: anywhere; }
 .notice-image { display: block; width: min(100% - 50px, 560px); max-height: 350px; margin: 15px 0 0 50px; object-fit: contain; border: 1px solid var(--notice-border); border-radius: 12px; background: #09101b; }
 .notice-meta { margin: 15px 0 0 50px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }

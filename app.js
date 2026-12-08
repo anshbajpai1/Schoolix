@@ -8,14 +8,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const requestedPort = Number(process.env.PORT || 3001);
+const requestedPort = Number(process.env.PORT || 3002);
 const runtimeEnv = await loadRuntimeEnv(__dirname);
 const LOCAL_SUPABASE_URL = 'https://ezkmeedcqetztkeppxil.supabase.co';
 
 async function sendInjectedFile(res, filePath) {
   const content = await readFile(filePath, 'utf8');
   res.type(path.extname(filePath));
-  res.send(injectRuntimeEnv(content, runtimeEnv));
+  res.setHeader('Cache-Control', 'no-store');
+  const output = injectRuntimeEnv(content, runtimeEnv);
+  res.send(path.basename(filePath) === 'supabase-config.js'
+    ? output.replace('__SCHOOLIX_SAME_ORIGIN_GATEWAY__', 'enabled')
+    : output);
 }
 
 const securityHeaders = {
@@ -59,7 +63,7 @@ app.use((req, res, next) => {
 });
 
 app.use('/api/supabase', async (req, res) => {
-  const isLocalRequest = ['localhost', '127.0.0.1', '::1'].includes(String(req.hostname || '').toLowerCase());
+  const isLocalRequest = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(String(req.hostname || '').toLowerCase());
   const supabaseUrl = String(runtimeEnv.SUPABASE_URL || (isLocalRequest ? LOCAL_SUPABASE_URL : '')).replace(/\/$/, '');
   const anonKey = String(runtimeEnv.SUPABASE_ANON_KEY || runtimeEnv.SCHOOLIX_SUPABASE_ANON_KEY || '').trim();
   const upstreamPath = req.originalUrl.replace(/^\/api\/supabase\/?/, '');
@@ -85,7 +89,7 @@ app.use('/api/supabase', async (req, res) => {
     });
     res.status(upstream.status);
     upstream.headers.forEach((value, key) => {
-      if (!['content-encoding', 'content-length', 'set-cookie'].includes(key.toLowerCase())) res.setHeader(key, value);
+      if (!['content-encoding', 'content-length', 'transfer-encoding', 'set-cookie'].includes(key.toLowerCase())) res.setHeader(key, value);
     });
     res.setHeader('Cache-Control', 'no-store');
     res.send(Buffer.from(await upstream.arrayBuffer()));

@@ -120,6 +120,7 @@ async function authUser(req: Request) {
   const appMetadata = typeof data.app_metadata === "object" && data.app_metadata ? data.app_metadata : {};
   return {
     uid: String(data.id),
+    applicant: appMetadata.role === "pending_school_owner",
     email: String(data.email || "").toLowerCase(),
     // app_metadata is server-managed. Never authorize a school using the
     // account-editable user_metadata legacy UID.
@@ -236,7 +237,8 @@ function hasOwnProfileLookup(user: { uid: string; email: string }, path: string,
   });
 }
 
-async function ensureAllowed(user: { uid: string; email: string; firebaseUid?: string } | null, action: string, path: string, constraints: Record<string, any>[] = []) {
+async function ensureAllowed(user: { uid: string; email: string; firebaseUid?: string; applicant?: boolean } | null, action: string, path: string, constraints: Record<string, any>[] = []) {
+  if (user?.applicant) throw new Error("Your application is awaiting approval. School data access is not active.");
   if (canPublicRead(action, path, constraints)) return;
   if (!user) throw new Error("Login required");
   if (user.email === SUPER_ADMIN_EMAIL) return;

@@ -8,7 +8,6 @@
   const assistantHistoryKey = "schoolix.aiAssistantHistory";
   const assistantEndpoint = "/api/supabase/functions/v1/school-assistant";
   const currentFile = (location.pathname.split("/").pop() || DASHBOARD).toLowerCase();
-  const isDashboardPage = currentFile === DASHBOARD;
   const skipFiles = new Set(["index.html", "admin-signup.html"]);
   const desktopQuery = window.matchMedia("(min-width: 761px)");
   const assistantState = {
@@ -544,7 +543,7 @@
       if (!header?.isConnected) return;
       const height = Math.ceil(header.getBoundingClientRect().height);
       if (height > 0) {
-        document.documentElement.style.setProperty("--sx-admin-header-offset", `${height + 16}px`);
+        document.documentElement.style.setProperty("--sx-admin-header-offset", `${height}px`);
       }
     };
     update();
@@ -562,6 +561,7 @@
 
   function isFloatingLayer(element) {
     if (!element || element === document.body || element === document.documentElement) return false;
+    if (element.closest?.('[data-sx-managed-overlay]')) return false;
     // Interactive controls can contain words such as "modal" in their class
     // names (for example, "history-modal-close"). They are part of a layer,
     // not layers themselves, and must never be moved out of their modal.
@@ -593,7 +593,10 @@
       document.body.appendChild(element);
     }
     const isToast = /(^|[-_\s])(toast|notification|snackbar)([-_\s]|$)/.test(`${element.id || ""} ${element.className || ""}`.toLowerCase());
-    element.style.setProperty("z-index", isToast ? "2147482020" : "2147482000", "important");
+    const zIndex = isToast ? "2147482020" : "2147482000";
+    if (element.style.zIndex !== zIndex || element.style.getPropertyPriority("z-index") !== "important") {
+      element.style.setProperty("z-index", zIndex, "important");
+    }
   }
 
   function scanFloatingLayers(root = document) {
@@ -973,17 +976,6 @@
 
   function init() {
     if (skipFiles.has(currentFile)) return;
-    if (isDashboardPage) {
-      document.body.classList.add("sx-admin-shell-enabled", "sx-admin-shell-header-only");
-      createHeader();
-      createAssistant();
-      installFloatingLayerGuard();
-      refreshBrand();
-      loadFirebaseContext();
-      window.setTimeout(refreshBrand, 600);
-      window.setTimeout(refreshBrand, 1600);
-      return;
-    }
     createSidebar();
     createAssistant();
     installFloatingLayerGuard();

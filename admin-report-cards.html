@@ -104,7 +104,7 @@ body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; b
 .header h1 { margin: 0 0 5px 0; font-size: 28px; font-weight: 600; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
 .header p { margin: 0; font-size: 14px; opacity: 0.9; }
 .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.lock-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,0.2); color: white; }
+.lock-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 3px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,0.2); color: white; }
 .lock-status-badge.locked { background: rgba(229,62,62,0.9); }
 .lock-status-badge.unlocked { background: rgba(72,187,120,0.9); }
 .content { padding: 30px; }
@@ -146,7 +146,7 @@ tr:hover { background: #f7fafc; }
 tr:last-child td { border-bottom: none; }
 .student-cell { font-weight: 600; color: #2d3748; }
 .student-id { font-size: 12px; color: #718096; }
-.grade-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; letter-spacing: 0; }
+.grade-badge { display: inline-block; padding: 4px 12px; border-radius: 3px; font-weight: 700; font-size: 12px; letter-spacing: 0; }
 .grade-a\+ { background: #c6f6d5; color: #22543d; }
 .grade-a { background: #bee3f8; color: #2c5282; }
 .grade-b { background: #feebc8; color: #7c2d12; }
@@ -158,7 +158,7 @@ tr:last-child td { border-bottom: none; }
 .percentage.medium { color: #7c2d12; }
 .percentage.low { color: #742a2a; }
 .admin-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; background: #2563eb; color: white; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
-.teacher-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; background: #edf2f7; color: #4a5568; font-size: 11px; font-weight: 600; }
+.teacher-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 3px; background: #edf2f7; color: #4a5568; font-size: 11px; font-weight: 600; }
 .actions { display: flex; gap: 6px; }
 .action-btn { padding: 6px 10px; font-size: 12px; border-radius: 4px; border: none; cursor: pointer; transition: all 0.2s; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
 .action-btn.view { background: #bee3f8; color: #2c5282; }
@@ -180,7 +180,7 @@ tr:last-child td { border-bottom: none; }
 .term-lock-panel { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(220px, 280px) auto auto; gap: 14px; align-items: center; padding: 18px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; margin-bottom: 24px; }
 .term-lock-title { font-weight: 700; color: #2d3748; margin-bottom: 4px; }
 .term-lock-note { font-size: 13px; color: #718096; }
-.term-lock-status { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.term-lock-status { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 3px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .term-lock-status.locked { background: #fed7d7; color: #742a2a; }
 .term-lock-status.unlocked { background: #c6f6d5; color: #22543d; }
 .term-lock-status.live { background: #c6f6d5; color: #22543d; }
@@ -225,8 +225,8 @@ tr:last-child td { border-bottom: none; }
   .edit-row { grid-template-columns: 1fr; }
 }
 </style>
-  <link rel="stylesheet" href="schoolix-polish.css">
-  <link rel="stylesheet" href="admin-shell.css?v=fast-toggle-20261105">
+  <link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
+  <link rel="stylesheet" href="admin-shell.css?v=layout-20261207">
 </head>
 <body>
 <div id="sxPageLoader" class="sx-page-loader" role="status" aria-live="polite">
@@ -1149,6 +1149,6 @@ document.getElementById('termFilter').addEventListener('change', applyFilters);
 </script>
   <script type="module" src="access-control.js"></script>
   <script src="schoolix-polish.js" defer></script>
-  <script src="admin-shell.js?v=navbar-20260721" defer></script>
+  <script src="admin-shell.js?v=layout-20261207" defer></script>
 </body>
 </html>

@@ -1,0 +1,86 @@
+
+:root { color-scheme:light; --sa-ink:#182230; --sa-muted:#667085; --sa-line:#e2e7ef; --sa-blue:#285cdb; }
+/* Keep the admin workspace on a restrained slate and navy palette. */
+body#superAdminWorkspace { background:#f4f6f9!important; }
+body#superAdminWorkspace .sa-sidebar { background:#14243b!important; }
+body#superAdminWorkspace :is(.submit-btn,.btn-save,.request-approve,.request-refresh,.request-actions button,.module-action,.btn,.school-card,.request-card,.panel,.summary-cell) { background-image:none!important; }
+body#superAdminWorkspace .sa-main :is(.submit-btn,.btn-save,.request-approve) { background-color:#244f9e!important; border-color:#244f9e!important; }
+body#superAdminWorkspace .sa-sidebar nav a[aria-current] { background:#244f9e!important; }
+body#superAdminWorkspace .sa-shortcuts a:hover { border-color:#9aabc3!important; background:#f8fafc!important; }
+body#superAdminWorkspace:has(#featureModal.open) { overflow:auto!important; }
+body#superAdminWorkspace #featureModal.sa-school-detail { position:static!important; inset:auto!important; width:100%!important; height:auto!important; min-height:0!important; max-height:none!important; display:block!important; overflow:visible!important; z-index:auto!important; opacity:1!important; visibility:visible!important; pointer-events:auto!important; }
+body#superAdminWorkspace #featureModal.sa-school-detail > .modal { position:static!important; inset:auto!important; min-width:0!important; width:100%!important; height:auto!important; min-height:0!important; max-height:none!important; display:block!important; overflow:visible!important; transform:none!important; border-radius:10px!important; }
+body#superAdminWorkspace #featureModal.sa-school-detail :is(.modal-body,.modal-header,.modal-footer) { position:static!important; height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important; padding:24px!important; }
+body#superAdminWorkspace { margin:0!important; padding:0!important; display:block!important; background:#f5f6f9!important; color:var(--sa-ink)!important; font:14px/1.55 Inter,"Segoe UI",sans-serif!important; }
+#superAdminWorkspace::before,#superAdminWorkspace::after { display:none!important; }
+#superAdminWorkspace * { box-sizing:border-box; }
+#superAdminWorkspace [hidden] { display:none!important; }
+#superAdminWorkspace a { text-decoration:none; }
+.sa-sidebar { position:fixed; inset:0 auto 0 0; width:240px; background:#101e36; color:#dce5f4; display:flex; flex-direction:column; z-index:100; padding:28px 16px 20px; }
+.sa-brand { display:flex; align-items:center; gap:12px; padding:0 12px 30px; color:white; font-size:22px; font-weight:750; }
+.sa-brand img { width:42px;height:42px; }
+.sa-brand small { display:block; font-size:9px;letter-spacing:2px; color:#95aac8; margin-top:2px; }
+.sa-nav-label { color:#8196b6; font-size:10px; letter-spacing:1.7px; padding:14px 14px; }
+.sa-sidebar nav { display:grid;gap:6px; }
+.sa-sidebar nav a { color:#bac9de;display:flex;gap:13px;align-items:center;padding:12px 14px;border-radius:7px;font-size:13px;font-weight:550; }
+.sa-sidebar nav a>span { width:20px;text-align:center;font-size:18px; }
+.sa-sidebar nav a:hover { background:#1d304e;color:white; }
+.sa-sidebar nav a[aria-current] { background:#285cdb;color:white; }
+.sa-sidebar-bottom { margin-top:auto;border-top:1px solid #2a3c57;padding:22px 10px 0;display:flex;align-items:center;gap:10px;font-size:12px; }
+.sa-sidebar-bottom small { display:block;color:#8297b5;font-size:11px; }
+.sa-avatar { display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#263d60;font-size:11px;font-weight:700; }
+.sa-workspace { margin-left:240px;min-height:100dvh;display:flex;flex-direction:column; }
+.sa-header { min-height:88px;position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--sa-line);padding:18px 32px;display:flex;align-items:center;gap:16px; }
+.sa-header strong { display:block;font-size:19px;font-weight:650; }
+.sa-breadcrumb { color:#7b8799;font-size:11px; }
+.sa-account { margin-left:auto;display:flex;align-items:center;gap:20px;font-size:12px;color:#667085; }
+#superAdminWorkspace .sa-account button { background:#fff;color:#344054;border:1px solid #d0d8e5;border-radius:6px;padding:8px 13px;cursor:pointer; }
+.sa-main { width:100%;max-width:1240px;margin:0 auto;padding:32px;display:grid;gap:24px;flex:1;align-content:start;min-width:0; }
+.sa-footer { display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--sa-line);padding:18px 32px;color:#7b8799;font-size:11px; }
+.sa-menu { display:none; }
+.sa-intro h1 { font-size:30px!important;letter-spacing:-.8px;margin:8px 0!important; }
+.sa-intro p { color:#667085; }
+.sa-kicker { font-size:10px;letter-spacing:1.7px;color:#617493;font-weight:700; }
+#superAdminWorkspace .sa-main :is(.panel,.sa-school-detail) { width:100%!important;max-width:none!important;background:#fff!important;border:1px solid var(--sa-line)!important;border-radius:10px!important;box-shadow:0 2px 4px #10182804!important;color:var(--sa-ink)!important;overflow:hidden; }
+#superAdminWorkspace .sa-main .panel-body { padding:28px!important; }
+#superAdminWorkspace .sa-main :is(h1,h2,h3,.modal-title,.school-name) { color:var(--sa-ink)!important;letter-spacing:-.3px; }
+#superAdminWorkspace .sa-main h1 { font-size:26px; }
+#superAdminWorkspace .sa-main h2 { font-size:22px; }
+#superAdminWorkspace .sa-main :is(p,.sub,.hint,.request-meta,.modal-sub) { color:#667085!important;line-height:1.6; }
+#superAdminWorkspace .admin-summary { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px; margin:20px 0!important; }
+#superAdminWorkspace .summary-cell { background:#fff!important;border:1px solid var(--sa-line)!important;padding:22px!important;border-radius:8px!important; }
+#superAdminWorkspace .summary-cell span { color:#667085!important;font-size:11px; }
+#superAdminWorkspace .summary-cell strong { color:#182230!important;font-size:28px; }
+#superAdminWorkspace .request-overview { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
+#superAdminWorkspace .request-overview>div { padding:18px;background:#eef3fc;border:1px solid #dde6f5;border-radius:8px; }
+.sa-shortcuts { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
+.sa-shortcuts a { background:#fff;border:1px solid var(--sa-line);padding:24px;border-radius:8px;color:#182230; }
+.sa-shortcuts a:hover { border-color:#85a6ea; }
+.sa-shortcuts strong,.sa-shortcuts span { display:block; }
+.sa-shortcuts span { color:#285cdb;font-size:12px;margin-top:12px; }
+#superAdminWorkspace .sa-main :is(input,select,textarea) { background:white!important;color:#182230!important;border:1px solid #cfd7e3!important;border-radius:6px!important;font:inherit;padding:10px 12px;max-width:100%;min-width:0; }
+#superAdminWorkspace .sa-main :is(input[type=checkbox],input[type=radio]) { padding:0; }
+#superAdminWorkspace .sa-main :is(.submit-btn,.btn-save,.request-approve) { background:#285cdb!important;border:1px solid #285cdb!important;color:#fff!important;box-shadow:none!important;border-radius:6px!important; }
+#superAdminWorkspace .sa-main :is(.school-card,.request-card,.feature-card) { box-shadow:none!important;background:#fff!important;border:1px solid var(--sa-line)!important;border-radius:8px!important; }
+#superAdminWorkspace .school-list { max-height:none!important;overflow:visible!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+#superAdminWorkspace .school-toolbar { display:flex;gap:12px;margin:20px 0; }
+#superAdminWorkspace .school-search { flex:1;min-width:0; }
+#superAdminWorkspace .form-panel { max-width:850px!important;justify-self:center; }
+#superAdminWorkspace .form-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px; }
+#superAdminWorkspace .form-grid :is(.hint,.logo-upload-row,.submit-btn) { grid-column:1/-1; }
+.sa-detail-tabs { display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--sa-line);padding-bottom:12px; }
+.sa-detail-tabs a { color:#526581;padding:9px 14px;border-radius:6px; }
+.sa-detail-tabs a[aria-current] { background:#e8efff;color:#285cdb;font-weight:650; }
+#superAdminWorkspace .sa-school-detail { position:static!important;display:block!important;padding:0!important;inset:auto!important; }
+#superAdminWorkspace .sa-school-detail>.modal { position:static!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;display:block!important;background:white!important; }
+#superAdminWorkspace .sa-school-detail :is(.modal-header,.modal-body,.modal-footer) { padding:24px!important;overflow:visible!important;max-height:none!important;position:static!important;background:#fff!important; }
+#superAdminWorkspace .sa-school-detail .modal-close { display:none; }
+#superAdminWorkspace .sa-school-detail .modal-footer { border-top:1px solid var(--sa-line); }
+#superAdminWorkspace :is(button,a,input,select,textarea):focus-visible { outline:3px solid #9fbaf3;outline-offset:3px; }
+#superAdminWorkspace .sa-backdrop { position:fixed;inset:0;background:#10182877;border:0;z-index:90; }
+.sa-boot { padding:40px;text-align:center; }
+@media(max-width:1000px) { #superAdminWorkspace .school-list { grid-template-columns:1fr; }.sa-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:760px) {
+ .sa-sidebar{transform:translateX(-100%);transition:transform .2s;}.sa-nav-open .sa-sidebar{transform:none;}.sa-workspace{margin-left:0;}.sa-menu{display:block;border:1px solid #d0d8e5;background:white;border-radius:6px;padding:8px;}.sa-header{padding:14px 16px;min-height:76px;}.sa-main{padding:20px 14px;}.sa-account>span{display:none;}.sa-footer{padding:16px;flex-wrap:wrap;}
+ #superAdminWorkspace .admin-summary{grid-template-columns:repeat(2,minmax(0,1fr));}#superAdminWorkspace .request-overview{grid-template-columns:1fr;}#superAdminWorkspace .sa-main .panel-body{padding:20px!important;}#superAdminWorkspace .form-grid{grid-template-columns:1fr;}#superAdminWorkspace .school-toolbar{flex-direction:column;}.sa-shortcuts{grid-template-columns:1fr;}
+}

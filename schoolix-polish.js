@@ -398,8 +398,13 @@
     }, PAGE_LOADER_CHECK_DEBOUNCE_MS);
   }
 
+  function matchingElements(root, selector) {
+    const descendants = root.querySelectorAll(selector);
+    return root.matches?.(selector) ? [root, ...descendants] : descendants;
+  }
+
   function enhanceLoadingText(root = document) {
-    const candidates = root.querySelectorAll(".empty-state, .status-msg, td, span, div, p, button");
+    const candidates = matchingElements(root, ".empty-state, .status-msg, td, span, div, p, button");
     candidates.forEach((el) => {
       if (el.children.length > 0) return;
       if (!isLoadingText(el.textContent)) return;
@@ -450,6 +455,7 @@
   }
 
   function restoreCachedRegions() {
+    if (document.body.hasAttribute("data-sx-simple-loading")) return;
     readRegionCache().forEach(({ id, html }) => {
       const region = document.getElementById(id);
       if (!cacheableRegion(region) || !html || (!regionIsLoading(region) && regionHasUsefulContent(region))) return;
@@ -462,6 +468,7 @@
   }
 
   function writeRegionCache() {
+    if (document.body.hasAttribute("data-sx-simple-loading")) return;
     clearTimeout(regionCacheState.writeTimer);
     regionCacheState.writeTimer = setTimeout(() => {
       const items = [];
@@ -519,6 +526,7 @@
   }
 
   function syncRegionalLoading() {
+    if (document.body.hasAttribute("data-sx-simple-loading")) return;
     if (regionCacheState.syncing) return;
     regionCacheState.syncing = true;
     try {
@@ -562,13 +570,13 @@
   }
 
   function clearStaleLoadingText(root = document) {
-    root.querySelectorAll(".sx-inline-loading").forEach((el) => {
+    matchingElements(root, ".sx-inline-loading").forEach((el) => {
       if (!isLoadingText(el.textContent)) el.classList.remove("sx-inline-loading");
     });
   }
 
   function optimizeMedia(root = document) {
-    root.querySelectorAll("img").forEach((img) => {
+    matchingElements(root, "img").forEach((img) => {
       if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
       if (!img.hasAttribute("loading") && !img.matches("[data-priority-image], .brand-logo, .logo img, #schoolLogo")) {
         img.setAttribute("loading", "lazy");
@@ -684,8 +692,11 @@
     if (ENHANCED.has(table) || table.closest(EXCLUDED_TABLE_SELECTOR)) return;
     const tbody = table.tBodies && table.tBodies[0];
     if (!tbody) return;
-    const rows = Array.from(tbody.rows).filter((row) => row.offsetParent !== null || row.style.display !== "none");
-    if (rows.length < MIN_TABLE_ROWS) return;
+    let visibleRows = 0;
+    for (const row of tbody.rows) {
+      if (row.style.display !== "none" && ++visibleRows >= MIN_TABLE_ROWS) break;
+    }
+    if (visibleRows < MIN_TABLE_ROWS) return;
 
     ENHANCED.add(table);
     table.classList.add("sx-paginated-table");
@@ -891,6 +902,7 @@
   let modalScanFrame = 0;
 
   function isVisibleModal(element) {
+    if (element.closest?.('[data-sx-managed-overlay]')) return false;
     if (!(element instanceof HTMLElement) || element.hidden || element.getAttribute("aria-hidden") === "true") return false;
     if (typeof HTMLDialogElement !== "undefined" && element instanceof HTMLDialogElement && !element.open) return false;
     const style = getComputedStyle(element);
@@ -943,9 +955,9 @@
 
     active.forEach((modal) => {
       const surface = modalSurface(modal);
-      modal.classList.add("sx-modal-active");
+      if (!modal.classList.contains("sx-modal-active")) modal.classList.add("sx-modal-active");
       if (!surface) return;
-      surface.classList.add("sx-modal-scroll-surface");
+      if (!surface.classList.contains("sx-modal-scroll-surface")) surface.classList.add("sx-modal-scroll-surface");
       const explicitFullscreen = modal.matches(".fullscreen-modal,.modal-fullscreen,[data-fullscreen='true']") ||
         Boolean(modal.querySelector("[data-fullscreen-content],iframe,object,embed,.document-preview,.image-preview,.print-preview"));
       const largeContent = explicitFullscreen || Boolean(surface.querySelector("table,.report-sheet,.report-preview,.timetable,.calendar-grid")) ||
@@ -959,8 +971,11 @@
   }
 
   function scheduleModalScan() {
-    cancelAnimationFrame(modalScanFrame);
-    modalScanFrame = requestAnimationFrame(enhanceOpenModals);
+    if (modalScanFrame) return;
+    modalScanFrame = requestAnimationFrame(() => {
+      modalScanFrame = 0;
+      enhanceOpenModals();
+    });
   }
 
   ready(() => {
@@ -987,6 +1002,7 @@
     });
 
     let scanTimer = 0;
+    const changedRoots = new Set();
     const observer = new MutationObserver((mutations) => {
       let shouldScan = false;
       mutations.forEach((mutation) => {
@@ -999,15 +1015,24 @@
           cachedRegion.querySelectorAll(":scope > .sx-region-skeleton").forEach((item) => item.remove());
           regionCacheState.restored.delete(cachedRegion);
         }
-        if (mutation.type === "childList" && mutation.addedNodes.length) shouldScan = true;
+        const element = mutation.target.nodeType === Node.ELEMENT_NODE ? mutation.target : mutation.target.parentElement;
+        if (element) changedRoots.add(element);
+        if (mutation.type === "childList") shouldScan = true;
         if (mutation.type === "characterData") shouldScan = true;
       });
       if (!shouldScan) return;
       clearTimeout(scanTimer);
       scanTimer = setTimeout(() => {
-        clearStaleLoadingText();
-        optimizeMedia();
-        enhanceLoadingText();
+        for (const root of changedRoots) {
+          if (!root.isConnected) continue;
+          let ancestor = root.parentElement;
+          while (ancestor && !changedRoots.has(ancestor)) ancestor = ancestor.parentElement;
+          if (ancestor) continue;
+          clearStaleLoadingText(root);
+          optimizeMedia(root);
+          enhanceLoadingText(root);
+        }
+        changedRoots.clear();
         syncRegionalLoading();
         afterFirstPaint(() => enhancePagination());
       }, 90);

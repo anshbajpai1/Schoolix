@@ -1,91 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script id="sxCriticalLoaderScript">
-(function () {
-  var root = document.documentElement;
-  root.classList.add("sx-page-loading");
-  window.SchoolixPageLoaderEarly = window.SchoolixPageLoaderEarly || { startedAt: Date.now() };
 
-  function markEarlyReady(reason) {
-    window.SchoolixPageLoaderEarly.ready = true;
-    window.SchoolixPageLoaderEarly.reason = reason || "dom-ready";
-    try {
-      window.dispatchEvent(new CustomEvent("schoolix:critical-load-ready", { detail: window.SchoolixPageLoaderEarly }));
-    } catch (_) {}
-  }
 
-  function afterFirstPaint(reason) {
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { markEarlyReady(reason); });
-    });
-  }
-
-  function emergencyHide() {
-    if (window.SchoolixPageLoader || !root.classList.contains("sx-page-loading")) return;
-    root.classList.remove("sx-page-loading");
-    root.classList.add("sx-page-loaded");
-    var loader = document.getElementById("sxPageLoader");
-    if (!loader) return;
-    loader.classList.add("is-hidden");
-    setTimeout(function () { loader.remove(); }, 260);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { afterFirstPaint("dom-ready"); }, { once: true });
-  } else {
-    afterFirstPaint(document.readyState === "complete" ? "document-complete" : "dom-ready");
-  }
-  window.addEventListener("load", function () { markEarlyReady("window-load"); }, { once: true });
-  setTimeout(emergencyHide, 3200);
-}());
-</script>
-<style id="sxCriticalLoaderStyle">
-html.sx-page-loading,
-html.sx-page-loading body {
-  min-height: 100%;
-  background: #f8fafc !important;
-}
-html.sx-page-loading body::before,
-html.sx-page-loading body::after {
-  visibility: hidden !important;
-}
-html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
-  visibility: hidden !important;
-}
-.sx-page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 2147482500;
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
-  background: #f8fafc;
-  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.25s ease;
-  overflow: hidden;
-}
-.sx-page-loader.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.sx-page-loader .dots-container {
-  position: fixed;
-  inset: 0;
-  display: block;
-  width: 100vw;
-  height: 100vh;
-  padding: 0;
-  margin: 0;
-  overflow: hidden;
-  background: #f8fafc;
-}
-.sx-page-loader .dots-container::before,
-.sx-page-loader .dots-container::after,
-.sx-page-loader .dot {
-  display: none !important;
-}
-</style>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,8 +14,8 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Schoolix - Admin Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="schoolix-theme.css">
 
     <style>
@@ -200,7 +117,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             border: 1px solid rgba(239,68,68,0.3);
             color: #fca5a5;
             padding: 10px 20px;
-            border-radius: 50px;
+            border-radius: 4px;
             font-family: 'Segoe UI', sans-serif;
             font-size: 0.88rem;
             font-weight: 600;
@@ -252,7 +169,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             letter-spacing: 0;
             text-transform: none;
             padding: 6px 14px;
-            border-radius: 50px;
+            border-radius: 3px;
             margin-bottom: 20px;
         }
 
@@ -503,7 +420,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
             color: #fff;
             border: 1px solid rgba(147,197,253,0.25);
-            border-radius: 50px;
+            border-radius: 4px;
             padding: 14px 32px;
             font-family: 'Segoe UI', sans-serif;
             font-size: 1rem;
@@ -679,6 +596,8 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
         }
         .sx-first-login-launch.is-visible,
         .sx-first-setup-overlay.is-visible { display: flex; }
+        .sx-first-login-launch[hidden],
+        .sx-first-setup-overlay[hidden] { display: none !important; }
         .sx-launch-stage {
             width: min(520px, 92vw);
             text-align: center;
@@ -756,7 +675,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             max-height: min(720px, calc(100dvh - 34px));
             overflow: auto;
             border: 1px solid #e4e9f2;
-            border-radius: 22px;
+            border-radius: 6px;
             background: #ffffff;
             color: #172033;
             box-shadow: 0 34px 100px rgba(16,24,40,0.16);
@@ -858,6 +777,13 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             18%, 84% { opacity: 1; transform: translateY(0) scale(1); }
             100% { opacity: 0; transform: translateY(-14px) scale(1.02); }
         }
+        @media (prefers-reduced-motion: reduce) {
+            #firstLoginLaunch .sx-launch-stage {
+                animation: none !important;
+                opacity: 1;
+                transform: none;
+            }
+        }
         @media (max-width: 620px) {
             .sx-setup-grid { grid-template-columns: 1fr; }
             .sx-setup-head,
@@ -868,19 +794,282 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 
     </style>
     <link rel="stylesheet" href="schoolix-erp.css">
-  <link rel="stylesheet" href="schoolix-polish.css">
-  <link rel="stylesheet" href="admin-shell.css?v=fast-toggle-20261105">
+  <link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
+  <link rel="stylesheet" href="admin-shell.css?v=layout-20261207">
+  <style id="sxDashboardInsightsStyle">
+    body.sx-admin-app[data-sx-title="Admin dashboard"] {
+      --navy: #f5f6f8;
+      --navy-card: #ffffff;
+      --navy-light: #f8fafc;
+      --text: #182230;
+      --text-muted: #475467;
+      --text-dim: #667085;
+      --border: #dce2ea;
+      --border-hover: #c3cfdd;
+      --blue: #2563eb;
+      --gold: #1d4ed8;
+      --teal: #087f5b;
+      --shadow: 0 2px 8px rgba(16,24,40,.05);
+      color-scheme: light;
+      background: #f5f6f8 !important;
+      color: var(--text) !important;
+      background-image: none !important;
+    }
+    body.sx-admin-app[data-sx-title="Admin dashboard"] :is(.hero,.stat-item,.dashboard-grid .card,.insight-panel) {
+      background: var(--navy-card) !important;
+      border-color: var(--border-hover) !important;
+      color: var(--text) !important;
+      box-shadow: var(--shadow) !important;
+    }
+    body.sx-admin-app[data-sx-title="Admin dashboard"] :is(.card-title,.section-label,.stat-number,.school-name) {
+      color: var(--text) !important;
+    }
+    body.sx-admin-app[data-sx-title="Admin dashboard"] .school-name span { color: var(--gold) !important; }
+    body.sx-admin-app[data-sx-title="Admin dashboard"] .dashboard-grid .card:hover {
+      background: var(--navy-light) !important;
+    }
+
+    /* Light palette shared by dashboard cards, labels and charts. */
+    body.sx-admin-app[data-sx-title="Admin dashboard"] #sx-page-root {
+      --erp-surface: #ffffff;
+      --erp-surface-soft: #f8fafc;
+      --erp-ink: #182230;
+      --erp-muted: #475467;
+      --erp-faint: #667085;
+      --erp-line: #dce2ea;
+      --erp-line-strong: #b9c6d8;
+      --erp-primary-soft: #eef4ff;
+      --erp-primary-strong: #1e40af;
+      --text: #182230;
+      --text-muted: #475467;
+      --text-dim: #667085;
+      color: #182230;
+    }
+    #sx-page-root :is(.hero,.stat-item,.dashboard-grid .card,.insight-panel,.user-welcome,.login-section) {
+      background: #ffffff !important;
+      border-color: #dce2ea !important;
+      color: #182230 !important;
+      box-shadow: 0 2px 8px rgba(16,24,40,.05) !important;
+    }
+    #sx-page-root :is(.card-title,.school-name,.stat-number,.welcome-title,.section-label,.insight-panel h2,.insight-panel strong) {
+      color: #182230 !important;
+      -webkit-text-fill-color: currentColor;
+    }
+    #sx-page-root :is(.school-owner,.welcome-subtitle,.card-subtitle,.card-arrow,.stat-icon,.features-text,.insight-panel p,.insight-row,.insight-finance span,.recent-list small) {
+      color: #475467 !important;
+    }
+    #sx-page-root .section-label::after { color: #475467 !important; }
+    #sx-page-root .hero-badge {
+      background: #eef4ff !important;
+      color: #1e40af !important;
+      border-color: #b9c6d8 !important;
+    }
+    #sx-page-root .school-name span { color: #1d4ed8 !important; }
+    #sx-page-root .dashboard-grid .card:hover {
+      background: #f5f8ff !important;
+      border-color: #93b4e8 !important;
+    }
+    #sx-page-root .insight-link { color: #1d4ed8; }
+    #sx-page-root :is(.insight-finance > div,.recent-list a) {
+      background: #f8fafc;
+      border-color: #dce2ea;
+      color: #182230;
+    }
+    #sx-page-root :is(.insight-track,.insight-progress) { background: #dce2ea; }
+    #sx-page-root .insight-fill { background: #2563eb; }
+    #sx-page-root .insight-progress span { background: #087f5b; }
+    #sx-page-root :is(a,button):focus-visible {
+      outline: 2px solid #1d4ed8;
+      outline-offset: 3px;
+    }
+    #sx-page-root .hero { min-width: 0; }
+    #sx-page-root :is(.school-name,.school-owner,.welcome-text,.card-text,.insight-finance strong,.recent-list strong) {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #sx-page-root .stats-bar { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    #sx-page-root .stat-item { min-width: 0; }
+    #sx-page-root .stat-number { overflow-wrap: anywhere; }
+    #sx-page-root .dashboard-grid {
+      grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)) !important;
+    }
+    #sx-page-root [hidden] { display: none !important; }
+    @media (max-width: 900px) {
+      #sx-page-root .stats-bar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      #sx-page-root .hero { grid-template-columns: minmax(0,1fr) !important; gap: 10px; }
+      #sx-page-root .hero-badge { grid-column: 1; grid-row: auto; justify-self: start; }
+      #sx-page-root .insight-row { grid-template-columns: 85px minmax(0,1fr) 35px; gap: 8px; }
+      #sx-page-root .insight-panel { padding: 16px; }
+    }
+    .dashboard-insights {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+      gap: 16px;
+      margin: 0 0 28px;
+    }
+    .insight-panel {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius);
+      background: var(--navy-card);
+      color: var(--text);
+    }
+    .insight-panel h2 {
+      font: 700 1rem/1.3 'Sora', sans-serif;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+    .insight-panel p {
+      color: var(--text-muted);
+      font-size: .82rem;
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+    .insight-chart { display: grid; gap: 12px; }
+    .insight-row {
+      display: grid;
+      grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: .83rem;
+    }
+    .insight-row strong { color: var(--text); text-align: right; }
+    .insight-track {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--navy-light);
+    }
+    .insight-fill {
+      display: block;
+      height: 100%;
+      min-width: 2px;
+      border-radius: inherit;
+      background: var(--blue);
+    }
+    .insight-finance {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .insight-finance div {
+      padding: 12px;
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .insight-finance span {
+      display: block;
+      color: var(--text-muted);
+      font-size: .76rem;
+    }
+    .insight-finance strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+    .insight-progress {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--navy-light);
+    }
+    .insight-progress span { display: block; height: 100%; background: var(--teal); }
+    .insight-link {
+      display: inline-block;
+      margin-top: 17px;
+      color: #1d4ed8;
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .insight-link:hover { text-decoration: underline; }
+    .recent-admissions {
+      grid-column: 1 / -1;
+    }
+    .recent-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .recent-list a {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--border-hover);
+      border-radius: 4px;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--navy-light);
+    }
+    .recent-list a:hover { border-color: var(--blue); }
+    .recent-list small { color: var(--text-muted); }
+    .operations-overview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 28px;
+    }
+    .operations-item {
+      display: flex;
+      flex-direction: column;
+      min-height: 132px;
+      padding: 18px 20px;
+      border: 1px solid #dce2ea;
+      border-radius: 6px;
+      background: #fff;
+      text-decoration: none;
+      color: #182230;
+    }
+    .operations-item:hover,
+    .operations-item:focus-visible {
+      border-color: #93b4e8;
+      background: #f8faff;
+    }
+    .operations-item span { color: #475467; font-size: .8rem; font-weight: 700; }
+    .operations-item strong { margin: 8px 0 6px; color: #182230; font-size: 1.65rem; line-height: 1.1; }
+    .operations-item small { color: #475467; margin-top: auto; line-height: 1.35; }
+    @media (max-width: 850px) {
+      .operations-overview { grid-template-columns: 1fr; }
+      .operations-item { min-height: 100px; }
+    }
+    @media (max-width: 850px) {
+      .dashboard-insights { grid-template-columns: 1fr; }
+      .recent-list { grid-template-columns: 1fr; }
+    }
+
+    body.sx-admin-app[data-sx-title="Admin dashboard"]::before,
+    body.sx-admin-app[data-sx-title="Admin dashboard"]::after { display: none; }
+    #sx-page-root .card-icon {
+      background: #eef4ff !important;
+      color: #1d4ed8 !important;
+    }
+    #sx-page-root .card.students .card-icon,
+    #sx-page-root .card.accounts .card-icon {
+      background: #ecfdf3 !important;
+      color: #067647 !important;
+    }
+    #sx-page-root .card.vehicle .card-icon,
+    #sx-page-root .card.tc .card-icon {
+      background: #fffaeb !important;
+      color: #93370d !important;
+    }
+    #sx-page-root .welcome-avatar {
+      background: #eef4ff;
+      color: #1d4ed8;
+    }
+    #sx-page-root #dashboardInsightStatus { color: #475467 !important; }
+  </style>
 </head>
-<body class="sx-admin-app" data-sx-title="Admin dashboard">
-<div id="sxPageLoader" class="sx-page-loader" role="status" aria-live="polite">
-  <section class="dots-container" aria-label="Loading page">
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-  </section>
-</div>
+<body class="sx-admin-app" data-sx-title="Admin dashboard" data-sx-simple-loading="true">
+
 <div id="sx-page-root">
 <div class="page-wrap">
 
@@ -927,6 +1116,49 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             <span class="stat-number" id="totalFees">Loading</span>
         </div>
     </div>
+
+    <p id="dashboardInsightStatus" role="status" style="color:#475467;margin:0 0 16px">School overview will appear after sign-in.</p>
+    <div class="dashboard-insights" id="dashboardInsights" hidden>
+        <section class="insight-panel" aria-labelledby="classOverviewTitle">
+            <h2 id="classOverviewTitle">Students by class</h2>
+            <p>Enrollment across the most populated classes</p>
+            <div class="insight-chart" id="classOverviewChart"></div>
+            <a class="insight-link" href="students.html">View student records →</a>
+        </section>
+        <section class="insight-panel" aria-labelledby="feeOverviewTitle">
+            <h2 id="feeOverviewTitle">Fee collection</h2>
+            <p>Recorded payments and outstanding amount</p>
+            <div class="insight-finance">
+                <div><span>Collected</span><strong id="insightCollected">—</strong></div>
+                <div><span>Outstanding</span><strong id="insightOutstanding">—</strong></div>
+            </div>
+            <div class="insight-progress" role="img" id="feeProgress" aria-label="Fee collection percentage"><span id="feeProgressFill"></span></div>
+            <a class="insight-link" href="fees-report.html">Open fees report →</a>
+        </section>
+        <section class="insight-panel recent-admissions" id="recentAdmissionsPanel" hidden aria-labelledby="recentAdmissionsTitle">
+            <h2 id="recentAdmissionsTitle">Recent admissions</h2>
+            <p>Latest student records</p>
+            <div class="recent-list" id="recentAdmissionsList"></div>
+        </section>
+    </div>
+
+    <section class="operations-overview" id="operationsOverview" aria-label="School operations overview">
+        <a class="operations-item" href="students.html">
+            <span>Admissions in last 30 days</span>
+            <strong id="recentAdmissionCount">—</strong>
+            <small>Open student records</small>
+        </a>
+        <a class="operations-item" href="students.html">
+            <span>Students missing class or section</span>
+            <strong id="unassignedStudentCount">—</strong>
+            <small>Review student placement</small>
+        </a>
+        <a class="operations-item" href="fees-report.html">
+            <span>Fee records with outstanding balance</span>
+            <strong id="pendingFeeCount">—</strong>
+            <small>Review payments and dues</small>
+        </a>
+    </section>
 
     <!-- ── DASHBOARD GRID ────────────────────────── -->
     <div class="section-label">Quick Access</div>
@@ -1101,7 +1333,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 </div><!-- /page-wrap -->
 </div><!-- /sx-page-root -->
 
-<div class="sx-first-login-launch" id="firstLoginLaunch" aria-hidden="true">
+<div class="sx-first-login-launch" id="firstLoginLaunch" data-sx-managed-overlay aria-hidden="true" hidden>
     <div class="sx-launch-stage">
         <div class="sx-launch-logo" id="firstLoginLaunchLogo">
             <img src="schoolix-app-icon.svg" alt="Schoolix">
@@ -1112,7 +1344,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
     </div>
 </div>
 
-<div class="sx-first-setup-overlay" id="firstSetupOverlay" aria-hidden="true">
+<div class="sx-first-setup-overlay" id="firstSetupOverlay" data-sx-managed-overlay aria-hidden="true" hidden>
     <section class="sx-setup-modal" role="dialog" aria-modal="true" aria-labelledby="firstSetupTitle">
         <div class="sx-setup-head">
             <div class="sx-setup-eyebrow">First time setup</div>
@@ -1209,6 +1441,23 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
         const dashboardStatsCacheTtl = 5 * 60 * 1000;
         let onboardingUser = null;
         let onboardingProfile = null;
+        let onboardingLaunchTimer = null;
+        let onboardingRun = 0;
+
+        function setOnboardingScreenVisible(element, visible) {
+            element.hidden = !visible;
+            element.classList.toggle("is-visible", visible);
+            element.style.display = visible ? "flex" : "none";
+            element.setAttribute("aria-hidden", String(!visible));
+        }
+
+        function closeFirstLoginScreens() {
+            onboardingRun += 1;
+            window.clearTimeout(onboardingLaunchTimer);
+            onboardingLaunchTimer = null;
+            setOnboardingScreenVisible(firstLoginLaunch, false);
+            setOnboardingScreenVisible(firstSetupOverlay, false);
+        }
 
         function formatCurrency(value) {
             return `₹${Math.round(Number(value || 0)).toLocaleString('en-IN')}`;
@@ -1251,13 +1500,17 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             return `schoolix.adminOnboardingDone.${userId}`;
         }
 
-        function needsFirstSetup(user, adminData) {
+        async function needsFirstSetup(user, adminData) {
             if (!user || String(adminData?.role || "").toLowerCase() !== "admin") return false;
-            if (adminData?.onboardingRequired !== true) return false;
             try {
-                if (localStorage.getItem(getOnboardingStorageKey(user.uid)) === "true") return false;
-            } catch (_) {}
-            return adminData?.onboardingCompleted !== true && !adminData?.onboardingCompletedAt;
+                const sessions = await getDocs(collection(db, "schools", user.uid, "sessions"));
+                return sessions.empty;
+            } catch (error) {
+                console.warn("School session check failed during first-login setup:", error);
+                return adminData?.onboardingRequired === true
+                    && adminData?.onboardingCompleted !== true
+                    && !adminData?.onboardingCompletedAt;
+            }
         }
 
         function primeSetupForm(adminData = {}) {
@@ -1270,7 +1523,10 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
         }
 
         async function runFirstLoginOnboarding(user, adminData) {
-            if (!needsFirstSetup(user, adminData)) return;
+            if (!await needsFirstSetup(user, adminData) || auth.currentUser?.uid !== user?.uid) return;
+            if (onboardingUser?.uid === user.uid && (!firstLoginLaunch.hidden || !firstSetupOverlay.hidden)) return;
+            closeFirstLoginScreens();
+            const run = onboardingRun;
             onboardingUser = user;
             onboardingProfile = adminData || {};
             primeSetupForm(onboardingProfile);
@@ -1279,15 +1535,32 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             firstLoginLaunchLogo.innerHTML = logoUrl
                 ? `<img src="${escapeAttribute(logoUrl)}" alt="School logo">`
                 : `<img src="schoolix-app-icon.svg" alt="Schoolix">`;
-            firstLoginLaunch.classList.add("is-visible");
-            firstLoginLaunch.setAttribute("aria-hidden", "false");
-            window.setTimeout(() => {
-                firstLoginLaunch.classList.remove("is-visible");
-                firstLoginLaunch.setAttribute("aria-hidden", "true");
-                firstSetupOverlay.classList.add("is-visible");
-                firstSetupOverlay.setAttribute("aria-hidden", "false");
+            // Load the school logo before starting the visible welcome animation.
+            const logo = firstLoginLaunchLogo.querySelector('img');
+            if (logo?.decode) await Promise.race([logo.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, 2000))]);
+            if (run !== onboardingRun) return;
+            setOnboardingScreenVisible(firstLoginLaunch, true);
+            let launchFinished = false;
+            const finishLaunch = () => {
+                if (launchFinished || run !== onboardingRun || onboardingUser?.uid !== user.uid) return;
+                launchFinished = true;
+                window.clearTimeout(onboardingLaunchTimer);
+                onboardingLaunchTimer = null;
+                setOnboardingScreenVisible(firstLoginLaunch, false);
+                setOnboardingScreenVisible(firstSetupOverlay, true);
                 document.getElementById("setupStartYear")?.focus();
-            }, 2050);
+            };
+            // Wait for the stage animation itself, not the endlessly spinning logo.
+            requestAnimationFrame(() => {
+                if (run !== onboardingRun) return;
+                const stage = firstLoginLaunch.querySelector('.sx-launch-stage');
+                const animations = stage.getAnimations().filter(animation => animation.animationName === 'sxLaunchStage');
+                if (!animations.length) {
+                    onboardingLaunchTimer = window.setTimeout(finishLaunch, 1900);
+                    return;
+                }
+                Promise.all(animations.map(animation => animation.finished.catch(() => {}))).then(finishLaunch);
+            });
         }
 
         function setSetupStatus(message, type = "") {
@@ -1355,10 +1628,9 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 
                 try { localStorage.setItem(getOnboardingStorageKey(onboardingUser.uid), "true"); } catch (_) {}
                 setSetupStatus("Setup saved. Opening dashboard...", "success");
-                window.setTimeout(() => {
-                    firstSetupOverlay.classList.remove("is-visible");
-                    firstSetupOverlay.setAttribute("aria-hidden", "true");
-                }, 600);
+                closeFirstLoginScreens();
+                onboardingUser = null;
+                onboardingProfile = null;
             } catch (error) {
                 console.error("First setup save error:", error);
                 setSetupStatus(error.message || "Setup save failed. Please try again.", "error");
@@ -1378,6 +1650,8 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
                 const adminProfile = await adminProfilePromise;
                 await runFirstLoginOnboarding(user, adminProfile);
             } else {
+                closeFirstLoginScreens();
+                onboardingUser = null;
                 userWelcome.classList.remove('show');
                 loginSection.style.display = 'block';
             }
@@ -1432,41 +1706,153 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             } catch (_) {}
         }
 
+        function renderDashboardInsights(students, fees) {
+            const insights = document.getElementById("dashboardInsights");
+            const chart = document.getElementById("classOverviewChart");
+            const classCounts = new Map();
+            students.forEach((student) => {
+                const className = String(student.class || "").trim();
+                if (className) classCounts.set(className, (classCounts.get(className) || 0) + 1);
+            });
+            const topClasses = [...classCounts].sort((a, b) => b[1] - a[1]).slice(0, 6);
+            chart.replaceChildren();
+            if (topClasses.length) {
+                const maximum = topClasses[0][1];
+                topClasses.forEach(([className, count]) => {
+                    const row = document.createElement("div");
+                    row.className = "insight-row";
+                    const label = document.createElement("span");
+                    label.textContent = className;
+                    const track = document.createElement("div");
+                    track.className = "insight-track";
+                    const fill = document.createElement("span");
+                    fill.className = "insight-fill";
+                    fill.style.width = `${Math.round(count / maximum * 100)}%`;
+                    track.appendChild(fill);
+                    const value = document.createElement("strong");
+                    value.textContent = count.toLocaleString();
+                    row.append(label, track, value);
+                    chart.appendChild(row);
+                });
+            } else {
+                chart.textContent = "Class data will appear when students are enrolled.";
+            }
+
+            let collected = 0;
+            let outstanding = 0;
+            fees.forEach((fee) => {
+                const total = Number(fee.originalAmount || fee.amount || 0);
+                const paid = Number(fee.totalPaidAmount || fee.paidAmount || 0);
+                collected += Number(fee.totalCollectedAmount || paid);
+                outstanding += Math.max(0, total - paid);
+            });
+            document.getElementById("insightCollected").textContent = formatCurrency(collected);
+            document.getElementById("insightOutstanding").textContent = formatCurrency(outstanding);
+            const percentage = collected + outstanding ? Math.round(collected / (collected + outstanding) * 100) : 0;
+            document.getElementById("feeProgressFill").style.width = `${percentage}%`;
+            document.getElementById("feeProgress").setAttribute("aria-label", `${percentage}% of recorded fees collected`);
+
+            const recent = students.map((student) => {
+                const raw = student.createdAt?.toDate?.() || student.createdAt?.seconds && new Date(student.createdAt.seconds * 1000)
+                    || student.dateOfAdmission || student.admissionDate;
+                const timestamp = raw ? new Date(raw).getTime() : NaN;
+                return { student, timestamp };
+            }).filter((item) => Number.isFinite(item.timestamp))
+              .sort((a, b) => b.timestamp - a.timestamp).slice(0, 3);
+            const recentPanel = document.getElementById("recentAdmissionsPanel");
+            const recentList = document.getElementById("recentAdmissionsList");
+            recentList.replaceChildren();
+            recent.forEach(({ student, timestamp }) => {
+                const link = document.createElement("a");
+                link.href = "students.html";
+                const name = document.createElement("strong");
+                name.textContent = student.name || student.studentName || student.studentId || "Student";
+                const details = document.createElement("small");
+                details.textContent = `${student.class || "Class pending"}${student.section ? " · " + student.section : ""} · ${new Date(timestamp).toLocaleDateString("en-IN")}`;
+                link.append(name, details);
+                recentList.appendChild(link);
+            });
+            recentPanel.hidden = recent.length === 0;
+            insights.hidden = false;
+        }
+
         async function refreshDashboardStats(adminId) {
+            const insightStatus = document.getElementById("dashboardInsightStatus");
+            insightStatus.textContent = "Loading school overview…";
             try {
-                const [studentSnap, teacherSnap, feeSnap] = await Promise.all([
+                const results = await Promise.allSettled([
                     getDocs(collection(db, "schools", adminId, "students")),
                     getDocs(query(collection(db, "users"), where("role", "==", "teacher"), where("adminId", "==", adminId))),
                     getDocs(collection(db, "schools", adminId, "fees"))
                 ]);
-
-                const sections = new Set();
-                studentSnap.forEach((docSnap) => {
-                    const student = docSnap.data();
-                    sections.add(`${student.class || ""}-${student.section || ""}`);
-                });
-
-                let collectedFees = 0;
-                feeSnap.forEach((docSnap) => {
-                    const fee = docSnap.data();
-                    collectedFees += Number(fee.totalCollectedAmount || fee.totalPaidAmount || fee.paidAmount || 0);
-                });
-
-                const stats = {
-                    students: studentSnap.size,
-                    classes: sections.size,
-                    teachers: teacherSnap.size,
-                    fees: collectedFees
-                };
-                applyDashboardStats(stats);
-                cacheDashboardStats(adminId, stats);
+                const [studentSnap, teacherSnap, feeSnap] = results.map(result => result.status === "fulfilled" ? result.value : null);
+                const stats = {};
+                if (studentSnap) {
+                    stats.students = studentSnap.size;
+                    const sections = new Set(studentSnap.docs.map(item => {
+                        const student = item.data();
+                        return [student.class, student.section].filter(Boolean).join(" · ");
+                    }).filter(Boolean));
+                    stats.classes = sections.size;
+                    document.getElementById("totalStudents").textContent = stats.students.toLocaleString();
+                    document.getElementById("totalClasses").textContent = stats.classes.toLocaleString();
+                } else {
+                    document.getElementById("totalStudents").textContent = "Unavailable";
+                    document.getElementById("totalClasses").textContent = "Unavailable";
+                }
+                if (teacherSnap) {
+                    stats.teachers = teacherSnap.size;
+                    document.getElementById("totalTeachers").textContent = stats.teachers.toLocaleString();
+                } else document.getElementById("totalTeachers").textContent = "Unavailable";
+                if (feeSnap) {
+                    stats.fees = feeSnap.docs.reduce((total, item) => {
+                        const fee = item.data();
+                        return total + Number(fee.totalCollectedAmount || fee.totalPaidAmount || fee.paidAmount || 0);
+                    }, 0);
+                    document.getElementById("totalFees").textContent = formatCurrency(stats.fees);
+                } else document.getElementById("totalFees").textContent = "Unavailable";
+                if (studentSnap) {
+                    const students = studentSnap.docs.map(item => item.data());
+                    const now = Date.now();
+                    const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+                    const recentCount = students.filter(student => {
+                        const raw = student.createdAt?.toDate?.() || (student.createdAt?.seconds && new Date(student.createdAt.seconds * 1000))
+                            || student.dateOfAdmission || student.admissionDate;
+                        const date = raw ? new Date(raw).getTime() : NaN;
+                        return Number.isFinite(date) && date <= now && now - date <= thirtyDays;
+                    }).length;
+                    document.getElementById("recentAdmissionCount").textContent = recentCount.toLocaleString();
+                    document.getElementById("unassignedStudentCount").textContent = students.filter(student =>
+                        !String(student.class || "").trim() || !String(student.section || "").trim()
+                    ).length.toLocaleString();
+                } else {
+                    document.getElementById("recentAdmissionCount").textContent = "—";
+                    document.getElementById("unassignedStudentCount").textContent = "—";
+                }
+                if (feeSnap) {
+                    document.getElementById("pendingFeeCount").textContent = feeSnap.docs.filter(item => {
+                        const fee = item.data();
+                        const total = Number(fee.originalAmount || fee.amount || 0);
+                        const paid = Number(fee.totalPaidAmount || fee.paidAmount || 0);
+                        return total > paid;
+                    }).length.toLocaleString();
+                } else document.getElementById("pendingFeeCount").textContent = "—";
+                if (studentSnap && feeSnap) {
+                    renderDashboardInsights(studentSnap.docs.map(item => item.data()), feeSnap.docs.map(item => item.data()));
+                }
+                const failed = results.some(result => result.status === "rejected");
+                insightStatus.hidden = !failed;
+                if (failed) insightStatus.textContent = "Some school data could not load. You can continue using the navigation and quick actions.";
+                else cacheDashboardStats(adminId, stats);
             } catch (error) {
                 console.error('Dashboard stats refresh error:', error);
+                insightStatus.hidden = false;
+                insightStatus.textContent = "School overview could not load. Refresh the page to try again.";
             }
         }
     </script>
-    <script type="module" src="admin-shell.js?v=admin-performance-20261024"></script>
+    <script type="module" src="admin-shell.js?v=onboarding-20261208"></script>
     <script type="module" src="access-control.js"></script>
-  <script src="schoolix-polish.js" defer></script>
+  <script src="schoolix-polish.js?v=onboarding-20261208" defer></script>
 </body>
 </html>

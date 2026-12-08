@@ -97,7 +97,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 <title>Vehicle Management - Schoolix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <meta name="theme-color" content="#0b1220">
 <meta name="description" content="Schoolix Transport Control Center - manage school vehicles, drivers, routes and live GPS bus tracking from one admin workspace.">
 <style id="sxTransportDesignSystem">
@@ -437,7 +437,7 @@ form .btn-primary, form .btn-secondary { margin-top: 4px; }
 
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 10px; border-radius: 999px;
+  padding: 4px 10px; border-radius: 3px;
   font-size: 11.5px; font-weight: 750; letter-spacing: 0; text-transform: none;
   background: var(--surface-3); color: var(--ink-2); border: 1px solid var(--line-strong);
 }
@@ -583,7 +583,7 @@ form .btn-primary, form .btn-secondary { margin-top: 4px; }
 }
 .students-count-badge {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 3px 9px; border-radius: 999px;
+  padding: 3px 9px; border-radius: 3px;
   background: var(--brand-soft); color: var(--brand-ink);
   border: 1px solid #dbeafe; font-size: 12px; font-weight: 700;
 }
@@ -699,7 +699,7 @@ form .btn-primary, form .btn-secondary { margin-top: 4px; }
 .modal-body::-webkit-scrollbar { width: 9px; }
 .live-vehicle-list::-webkit-scrollbar-thumb,
 .student-search-result::-webkit-scrollbar-thumb,
-.modal-body::-webkit-scrollbar-thumb { background: #d6dfeb; border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+.modal-body::-webkit-scrollbar-thumb { background: #d6dfeb; border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
 .live-vehicle-list::-webkit-scrollbar-thumb:hover,
 .student-search-result::-webkit-scrollbar-thumb:hover,
 .modal-body::-webkit-scrollbar-thumb:hover { background: #bfcbdb; background-clip: content-box; }
@@ -850,8 +850,8 @@ form .btn-primary, form .btn-secondary { margin-top: 4px; }
   .search-box button { width: 100%; }
 }
 </style>
-<link rel="stylesheet" href="schoolix-polish.css">
-<link rel="stylesheet" href="admin-shell.css?v=fast-toggle-20261105">
+<link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
+<link rel="stylesheet" href="admin-shell.css?v=layout-20261207">
 </head>
 <body class="sx-admin-tool sx-transport-page" data-sx-title="Transport management">
 <div class="sx-transport-page-busy" id="transportPageBusy" aria-live="polite" aria-hidden="true">
@@ -2291,6 +2291,6 @@ routeLookupInput.addEventListener("keydown", e => {
 </script>
 <script type="module" src="access-control.js"></script>
   <script src="schoolix-polish.js" defer></script>
-  <script src="admin-shell.js?v=navbar-20260721" defer></script>
+  <script src="admin-shell.js?v=layout-20261207" defer></script>
 </body>
 </html>

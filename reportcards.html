@@ -97,7 +97,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
   <title>Student Report Card Generator | Schoolix</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -277,7 +277,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--surface-2); color: #334155;
       border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px;
+      padding: 6px 12px; border-radius: 3px;
       font-size: 12.5px; font-weight: 600;
     }
     .chip svg { color: var(--primary); }
@@ -371,8 +371,8 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
     .spinner { width: 18px; height: 18px; border: 2px solid #bfdbfe; border-top-color: var(--primary); border-radius: 50%; animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
-  <link rel="stylesheet" href="schoolix-polish.css">
-  <link rel="stylesheet" href="admin-shell.css?v=fast-toggle-20261105">
+  <link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
+  <link rel="stylesheet" href="admin-shell.css?v=layout-20261207">
 </head>
 <body>
 <div id="sxPageLoader" class="sx-page-loader" role="status" aria-live="polite">
@@ -1253,6 +1253,6 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
   </script>
   <script type="module" src="access-control.js"></script>
   <script src="schoolix-polish.js" defer></script>
-  <script src="admin-shell.js?v=navbar-20260721" defer></script>
+  <script src="admin-shell.js?v=layout-20261207" defer></script>
 </body>
 </html>

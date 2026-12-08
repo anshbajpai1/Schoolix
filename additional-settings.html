@@ -95,7 +95,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Academic Session Settings | Schoolix</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root {
   --bg: #f4f7fb;
@@ -137,7 +137,7 @@ body {
   background: #eef4ff;
   color: var(--primary-dark);
   border: 1px solid #d8e5ff;
-  border-radius: 999px;
+  border-radius: 3px;
   padding: 4px 14px;
   font-size: 12px;
   font-weight: 700;
@@ -215,7 +215,7 @@ input[type=number]:focus, input[type=text]:focus, select:focus { outline: none; 
   align-items: center;
   gap: 4px;
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: 3px;
   font-size: 11px;
   font-weight: 700;
 }
@@ -263,10 +263,11 @@ body.sx-admin-shell-enabled.sx-settings-app .shell {
 }
 </style>
 <link rel="stylesheet" href="schoolix-erp.css">
-  <link rel="stylesheet" href="schoolix-polish.css">
-  <link rel="stylesheet" href="admin-shell.css?v=fast-toggle-20261105">
+  <link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
+  <link rel="stylesheet" href="admin-shell.css?v=settings-rail-20261208">
+<link rel="stylesheet" href="additional-settings.css?v=centered-20261208">
 </head>
-<body class="sx-settings-app">
+<body id="academicSettingsPage" class="sx-settings-app" data-sx-simple-loading="true">
 <div id="sxPageLoader" class="sx-page-loader" role="status" aria-live="polite">
   <section class="dots-container" aria-label="Loading page">
     <div class="dot"></div>
@@ -280,42 +281,51 @@ body.sx-admin-shell-enabled.sx-settings-app .shell {
   <!-- Header -->
   <div class="card page-header">
     <div>
-      <div class="page-title">Academic <span>Settings</span></div>
+      <div class="settings-eyebrow">SCHOOL WORKSPACE / CONFIGURATION</div><h1 class="page-title">Academic <span>Settings</span></h1>
       <div style="color:var(--muted);font-size:13px;margin-top:4px;">Manage sessions, class locks, active academic year, and report-card test terms from one admin workspace.</div>
     </div>
-    <span class="badge-pill">Settings</span>
+    <div class="settings-tools"><button class="btn btn-ghost" onclick="refreshSettings()">Refresh</button><button class="btn btn-primary" onclick="exportSettings()">Export settings</button></div>
   </div>
 
+  <div id="settingsFeedback" role="status" aria-live="polite"></div>
+  <div class="settings-summary" aria-label="Academic overview">
+    <div><span>ACTIVE ACADEMIC YEAR</span><strong id="activeYearSummary">Loading…</strong><small>Used across school dashboards</small></div>
+    <div><span>TOTAL SESSIONS</span><strong id="sessionCountSummary">—</strong><small>Academic years in your school</small></div>
+    <div><span>LOCKED SESSIONS</span><strong id="lockedCountSummary">—</strong><small>Protected from teacher edits</small></div>
+  </div>
+  <nav class="settings-nav" aria-label="Settings sections"><a href="#newSessionCard">Create session</a><a href="#sessionsCard">Manage sessions</a><a href="#termsCard">Exam terms</a></nav>
   <!-- Add Session -->
-  <div class="card">
-    <h3>New Session</h3>
+  <section class="card" id="newSessionCard">
+    <div class="section-heading"><div><span class="settings-eyebrow">01 / ACADEMIC YEAR</span><h2>Create a session</h2><p>Start a new academic year with a snapshot of current student classes.</p></div><button class="btn btn-ghost" onclick="suggestNextSession()">Suggest next year</button></div>
     <div class="form-row">
       <div class="field">
-        <label>Start Year</label>
+        <label for="startYear">Start year</label>
         <input type="number" id="startYear" placeholder="2024" min="2000" max="2099">
       </div>
       <div class="field">
-        <label>End Year</label>
+        <label for="endYear">End year</label>
         <input type="number" id="endYear" placeholder="2025" min="2000" max="2099">
       </div>
     </div>
     <button class="btn btn-primary" onclick="saveSession()">Save Session</button>
-    <div class="status-msg" id="status"></div>
-  </div>
+    <div class="status-msg" id="status" role="status" aria-live="polite"></div>
+  </section>
 
   <!-- Sessions List -->
-  <div class="card">
-    <h3>All Sessions</h3>
+  <section class="card" id="sessionsCard">
+    <div class="section-heading"><div><span class="settings-eyebrow">02 / SESSION DIRECTORY</span><h2>Manage academic years</h2><p>Choose the active year and control when records can be edited.</p></div></div>
+    <div class="settings-filters"><div class="field"><label for="sessionSearch">Find a session</label><input type="search" id="sessionSearch" placeholder="Search academic year…"></div><div class="field"><label for="sessionFilter">Show</label><select id="sessionFilter"><option value="all">All sessions</option><option value="active">Active session</option><option value="open">Open sessions</option><option value="locked">Locked sessions</option></select></div></div>
+    <p class="settings-note">Session lock makes teacher records view-only. Class lock preserves student class placement for that year.</p>
     <div class="session-list" id="sessionList">
       <div class="empty-state">Loading sessions…</div>
     </div>
-  </div>
+  </section>
   <!-- Test Terms -->
-  <div class="card">
+  <section class="card" id="termsCard">
     <div class="term-toolbar">
       <div>
-        <h3 style="margin-bottom:6px;">Class Wise Test Terms</h3>
-        <div class="hint-text">Create terms for tests from the admin panel. Terms are tied to the selected session and reset when the session changes.</div>
+        <span class="settings-eyebrow">03 / ASSESSMENT SETUP</span><h2>Class-wise exam terms</h2>
+        <div class="hint-text">Create terms for tests from the admin panel. Each session keeps its own terms. Switch sessions to view that year’s saved terms.</div>
       </div>
       <div class="field">
         <label for="termSessionSelect">Session</label>
@@ -339,15 +349,15 @@ body.sx-admin-shell-enabled.sx-settings-app .shell {
       </div>
       <div class="field">
         <label for="termNameInput">Term Name</label>
-        <input type="text" id="termNameInput" placeholder="Term 1 / Mid Term / Final">
+        <input type="text" id="termNameInput" maxlength="80" list="termSuggestions" placeholder="e.g. Mid Term"><datalist id="termSuggestions"><option value="Term 1"><option value="Term 2"><option value="Mid Term"><option value="Final Examination"></datalist>
       </div>
     </div>
     <button class="btn btn-primary" onclick="saveTerm()">Save Term</button>
-    <div class="status-msg" id="termStatus"></div>
+    <div class="status-msg" id="termStatus" role="status" aria-live="polite"></div>
     <div class="term-list" id="termList">
       <div class="empty-state">Select a session to load terms.</div>
     </div>
-  </div>
+  </section>
 </div>
 
 <script src="school-branding.js"></script>
@@ -371,6 +381,7 @@ let currentUser = null;
 let activeSessionId = null;
 let currentAdminProfile = {};
 let allSessions = [];
+let termLoadRun = 0;
 
 const CLASS_LIST = ["PG", "LKG", "UKG", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
 const ALL_SECTIONS = Array.from({ length: 26 }, (_, index) => String.fromCharCode(65 + index));
@@ -431,7 +442,7 @@ function formatClassSection(cls, section) {
 function setStatus(id, message, ok = true) {
   const el = document.getElementById(id);
   if (!el) return;
-  el.style.color = ok ? "#86efac" : "#fca5a5";
+  el.style.color = ok ? "#087443" : "#b42318";
   el.textContent = message;
 }
 
@@ -488,7 +499,7 @@ function populateTermSessionSelect() {
     return;
   }
   const sorted = [...allSessions].sort((a, b) => (b.startYear || 0) - (a.startYear || 0));
-  const preferredSessionId = activeSessionId || select.value || sorted[0]?.id || "";
+  const preferredSessionId = sorted.some(s => s.id === select.value) ? select.value : activeSessionId || sorted[0]?.id || "";
   select.innerHTML = sorted.map((session) => {
     const selected = session.id === preferredSessionId ? "selected" : "";
     const locked = session.locked ? " (Locked)" : "";
@@ -498,6 +509,7 @@ function populateTermSessionSelect() {
 
 onAuthStateChanged(auth, async (user) => {
   if (user) {
+    try {
     const userSnap = await getDoc(doc(db, "users", user.uid));
     if (!userSnap.exists() || userSnap.data().role !== "admin") {
       alert("Access denied. Only admin can manage sessions and terms.");
@@ -510,6 +522,12 @@ onAuthStateChanged(auth, async (user) => {
     await loadActiveSession();
     await loadSessions();
     await loadTerms();
+    } catch (error) {
+      setStatus("settingsFeedback", "Settings could not load. Check your connection and press Refresh.", false);
+      document.getElementById("activeYearSummary").textContent = "Unavailable";
+      document.getElementById("sessionList").innerHTML = '<div class="empty-state">Sessions could not load. Use Refresh to try again.</div>';
+      document.getElementById("termList").innerHTML = '<div class="empty-state">Exam terms will appear once school settings load.</div>';
+    }
   } else {
     alert("Login required.");
     window.location.href = "index.html";
@@ -520,11 +538,15 @@ window.saveSession = async function() {
   const startYear = document.getElementById("startYear").value;
   const endYear = document.getElementById("endYear").value;
   const status = document.getElementById("status");
-  if (!startYear || !endYear) { status.style.color="#fca5a5"; status.textContent="Fill both year fields."; return; }
-  if (Number(endYear) <= Number(startYear)) { status.style.color="#fca5a5"; status.textContent="End year must be after start year."; return; }
+  if (![Number(startYear), Number(endYear)].every(year => Number.isInteger(year) && year >= 2000 && year <= 2099)) return setStatus("status", "Enter whole years between 2000 and 2099.", false);
+  if (allSessions.some(s => Number(s.startYear) === Number(startYear) && Number(s.endYear) === Number(endYear))) return setStatus("status", "This academic session already exists.", false);
+  if (!startYear || !endYear) { status.style.color="#b42318"; status.textContent="Fill both year fields."; return; }
+  if (Number(endYear) <= Number(startYear)) { status.style.color="#b42318"; status.textContent="End year must be after start year."; return; }
   status.textContent = "Saving…";
   try {
-    const sessionRef = await addDoc(collection(db, "schools", currentUser.uid, "sessions"), {
+    const sessionRef = doc(db, "schools", currentUser.uid, "sessions", `${Number(startYear)}-${Number(endYear)}`);
+    if ((await getDoc(sessionRef)).exists()) return setStatus("status", "This academic session already exists. Refresh to see it.", false);
+    await setDoc(sessionRef, {
       startYear: Number(startYear), endYear: Number(endYear),
       session: `${startYear}-${endYear}`, createdAt: Date.now(), locked: false, classesLocked: false
     });
@@ -536,15 +558,21 @@ window.saveSession = async function() {
       locked: false,
       classesLocked: false
     };
-    const copied = await writeSessionPlacements(session, { locked: false, classLocked: false });
-    status.style.color = "#86efac";
+    let copied;
+    try { copied = await writeSessionPlacements(session, { locked: false, classLocked: false }); }
+    catch (error) {
+      await loadSessions();
+      setStatus("status", "Session created, but some student snapshots failed. Use Retry snapshots on that session.", false);
+      return;
+    }
+    status.style.color = "#087443";
     status.textContent = `Session ${startYear}-${endYear} saved. ${copied} student class snapshots copied.`;
     document.getElementById("startYear").value = "";
     document.getElementById("endYear").value = "";
     await loadSessions();
     await loadTerms();
   } catch(e) {
-    status.style.color="#fca5a5"; status.textContent="Failed to save session.";
+    status.style.color="#b42318"; status.textContent="Failed to save session.";
   }
 };
 
@@ -556,6 +584,7 @@ async function loadSessions() {
   if (snapshot.empty) {
     allSessions = [];
     populateTermSessionSelect();
+    updateOverview();
     list.innerHTML = '<div class="empty-state">No sessions yet. Create one above.</div>';
     return;
   }
@@ -563,7 +592,18 @@ async function loadSessions() {
   snapshot.forEach(d => allSessions.push({ id: d.id, ...d.data() }));
   allSessions.sort((a, b) => (b.startYear || 0) - (a.startYear || 0));
   populateTermSessionSelect();
-  allSessions.forEach(data => {
+  updateOverview();
+  renderSessions();
+}
+
+function renderSessions() {
+  const list = document.getElementById("sessionList");
+  list.innerHTML = "";
+  const search = document.getElementById("sessionSearch").value.trim().toLowerCase();
+  const filter = document.getElementById("sessionFilter").value;
+  const visible = allSessions.filter(s => getSessionLabel(s).toLowerCase().includes(search) && (filter === "all" || filter === "active" && s.id === activeSessionId || filter === "open" && !s.locked || filter === "locked" && s.locked));
+  if (!visible.length) list.innerHTML = '<div class="empty-state">No matching sessions. Create a session or adjust your filters.</div>';
+  visible.forEach(data => {
     const id = data.id;
     const isActive = id === activeSessionId;
     const isLocked = data.locked;
@@ -571,7 +611,7 @@ async function loadSessions() {
     div.className = "session-item" + (isActive ? " active" : "") + (isLocked ? " locked-item" : "");
     div.innerHTML = `
       <div class="session-meta">
-        <div class="session-year">${data.session}</div>
+        <div class="session-year">${escapeHtml(getSessionLabel(data))}</div>
         <div class="session-tags">
           ${isActive ? '<span class="tag tag-active">Active</span>' : ""}
           ${isLocked ? '<span class="tag tag-locked">Locked</span>' : '<span class="tag tag-open">Open</span>'}
@@ -579,10 +619,11 @@ async function loadSessions() {
         </div>
       </div>
       <div class="session-actions">
+        ${!isLocked ? `<button class="btn btn-sm btn-ghost" onclick="retrySnapshots('${id}')">Retry snapshots</button>` : ""}
         ${!isActive ? `<button class="btn btn-sm btn-success" onclick="setActive('${id}')">Set Active</button>` : ""}
         <button class="btn btn-sm btn-warning" onclick="toggleLock('${id}', ${isLocked})">${isLocked ? "Unlock" : "Lock"}</button>
         <button class="btn btn-sm btn-ghost" onclick="toggleClassLock('${id}', ${data.classesLocked || false})">${data.classesLocked ? "Unlock Classes" : "Lock Classes"}</button>
-        ${!isLocked ? `<button class="btn btn-sm btn-danger" onclick="deleteSession('${id}', ${isLocked})">Delete</button>` : ""}
+        ${!isLocked && !isActive ? `<button class="btn btn-sm btn-danger" onclick="deleteSession('${id}', ${isLocked})">Delete</button>` : ""}
       </div>
     `;
     list.appendChild(div);
@@ -590,7 +631,10 @@ async function loadSessions() {
 }
 
 window.setActive = async function(id) {
-  await setDoc(doc(db, "schools", currentUser.uid, "settings", "activeSession"), { sessionId: id });
+  const session = allSessions.find(s => s.id === id);
+  if (!session) return;
+  if (!confirm(`Use ${getSessionLabel(session)} as the school’s active academic year?`)) return;
+  await setDoc(doc(db, "schools", currentUser.uid, "settings", "activeSession"), { sessionId: id, session: getSessionLabel(session), sessionLabel: getSessionLabel(session), updatedAt: serverTimestamp() }, { merge: true });
   activeSessionId = id;
   await loadSessions();
   await loadTerms();
@@ -605,7 +649,8 @@ ${currentStatus ? "Unlocking will allow edits by teachers." : "Locking will make
     await writeSessionPlacements({ id, ...snap.data(), locked: !currentStatus }, { locked: !currentStatus });
   }
   await setDoc(doc(db, "schools", currentUser.uid, "sessions", id), { locked: !currentStatus }, { merge: true });
-  loadSessions();
+  await loadSessions();
+  await loadTerms();
 };
 
 window.toggleClassLock = async function(id, currentStatus) {
@@ -617,7 +662,7 @@ ${currentStatus ? "Unlocking classes will allow class changes for students in th
     await writeSessionPlacements({ id, ...snap.data(), classesLocked: !currentStatus }, { classLocked: !currentStatus });
   }
   await setDoc(doc(db, "schools", currentUser.uid, "sessions", id), { classesLocked: !currentStatus }, { merge: true });
-  loadSessions();
+  await loadSessions();
 };
 
 window.saveTerm = async function() {
@@ -658,6 +703,7 @@ window.saveTerm = async function() {
 };
 
 window.loadTerms = async function() {
+  const run = ++termLoadRun;
   const list = document.getElementById("termList");
   if (!list) return;
   const session = getSelectedTermSession();
@@ -668,6 +714,7 @@ window.loadTerms = async function() {
   list.innerHTML = `<div class="empty-state">Loading terms...</div>`;
   try {
     const snapshot = await getDocs(collection(db, "schools", currentUser.uid, "terms"));
+    if (run !== termLoadRun) return;
     const terms = snapshot.docs
       .map((termDoc) => ({ id: termDoc.id, ...termDoc.data() }))
       .filter(termBelongsToSelectedTermSession)
@@ -693,18 +740,20 @@ window.loadTerms = async function() {
             <div class="term-meta">${classLabel} | ${sessionLabel}</div>
           </div>
           <div class="term-actions">
-            <button class="btn btn-sm btn-danger" onclick="deleteTerm('${term.id}')">Delete</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteTerm('${term.id}')" ${session.locked ? 'disabled title="Unlock the session to delete terms"' : ""}>Delete</button>
           </div>
         </div>
       `;
     }).join("");
   } catch (error) {
+    if (run !== termLoadRun) return;
     console.error(error);
     list.innerHTML = `<div class="empty-state">Unable to load terms.</div>`;
   }
 };
 
 window.deleteTerm = async function(id) {
+  if (getSelectedTermSession()?.locked) return setStatus("termStatus", "Unlock this session before deleting terms.", false);
   if (!confirm("Delete this term? Existing marks and report cards will not be deleted.")) return;
   await deleteDoc(doc(db, "schools", currentUser.uid, "terms", id));
   setStatus("termStatus", "Term deleted.");
@@ -713,10 +762,11 @@ window.deleteTerm = async function(id) {
 
 async function loadActiveSession() {
   const snap = await getDoc(doc(db, "schools", currentUser.uid, "settings", "activeSession"));
-  if (snap.exists()) activeSessionId = snap.data().sessionId;
+  activeSessionId = snap.exists() ? snap.data().sessionId : null;
 }
 
 window.deleteSession = async function(id, locked) {
+  if (id === activeSessionId) return setStatus("settingsFeedback", "Choose another active session before deleting this one.", false);
   if (locked) { alert("Cannot delete a locked session. Unlock it first."); return; }
   if (!confirm("Delete this session? This cannot be undone.")) return;
   await deleteDoc(doc(db, "schools", currentUser.uid, "sessions", id));
@@ -727,10 +777,59 @@ window.deleteSession = async function(id, locked) {
   await loadSessions();
   await loadTerms();
 };
+
+function updateOverview() {
+  document.getElementById("activeYearSummary").textContent = getSessionLabel(allSessions.find(s => s.id === activeSessionId)) || "Not selected";
+  document.getElementById("sessionCountSummary").textContent = allSessions.length;
+  document.getElementById("lockedCountSummary").textContent = allSessions.filter(s => s.locked).length;
+}
+window.suggestNextSession = function() {
+  const now = new Date();
+  const start = allSessions.length ? Math.max(...allSessions.map(s => Number(s.endYear) || 0)) : now.getFullYear() - (now.getMonth() < 3 ? 1 : 0);
+  document.getElementById("startYear").value = start;
+  document.getElementById("endYear").value = start + 1;
+  document.getElementById("startYear").focus();
+};
+window.refreshSettings = async function() {
+  if (!currentUser) return location.reload();
+  await loadActiveSession(); await loadSessions(); await loadTerms();
+  setStatus("settingsFeedback", "Settings refreshed.");
+};
+window.retrySnapshots = async function(id) {
+  const session = allSessions.find(s => s.id === id);
+  if (!session || session.locked || session.classesLocked) return setStatus("settingsFeedback", "Unlock session and classes before retrying snapshots.", false);
+  const count = await writeSessionPlacements(session, {locked:false, classLocked:false});
+  setStatus("settingsFeedback", `Snapshots updated for ${count} students.`);
+};
+window.exportSettings = async function() {
+  const terms = await getDocs(collection(db, "schools", currentUser.uid, "terms"));
+  const payload = {format:"schoolix-academic-settings", version:1, exportedAt:new Date().toISOString(), activeSessionId, sessions:allSessions, terms:terms.docs.map(d=>({id:d.id,...d.data()}))};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)], {type:"application/json"}));
+  const link = document.createElement("a"); link.href=url; link.download="schoolix-academic-settings.json"; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  setStatus("settingsFeedback", "Academic settings exported. Student records are not included.");
+};
+document.getElementById("sessionSearch").addEventListener("input",renderSessions);
+document.getElementById("sessionFilter").addEventListener("change",renderSessions);
+let settingsBusy = false;
+for (const name of ["saveSession","setActive","toggleLock","toggleClassLock","saveTerm","deleteTerm","deleteSession","refreshSettings","retrySnapshots","exportSettings"]) {
+  const action = window[name];
+  window[name] = async (...args) => {
+    if (settingsBusy) return;
+    if (!currentUser && name !== "refreshSettings") return setStatus("settingsFeedback", "Wait for your school settings to load.", false);
+    settingsBusy = true;
+    const buttons = [...document.querySelectorAll(".shell button")];
+    const disabled = buttons.map(b=>b.disabled); buttons.forEach(b=>b.disabled=true);
+    try { await action(...args); }
+    catch (error) { console.error(error); setStatus("settingsFeedback", "The action could not finish. Refresh to check the saved state before retrying.", false); }
+    finally { settingsBusy=false; buttons.forEach((b,i)=>b.disabled=disabled[i]); }
+  };
+}
+
 </script>
 <script type="module" src="access-control.js"></script>
   <script src="schoolix-polish.js" defer></script>
-  <script src="admin-shell.js?v=navbar-20260721" defer></script>
+  <script src="admin-shell.js?v=layout-20261207" defer></script>
 </body>
 </html>
 

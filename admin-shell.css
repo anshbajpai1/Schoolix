@@ -1397,3 +1397,60 @@ body.sx-admin-shell-enabled {
     left: 12px !important;
   }
 }
+
+/* One content rail aligned to the shared header and navigation. */
+@media screen {
+  body.sx-admin-shell-enabled,
+  body.sx-admin-shell-enabled.sx-settings-app,
+  body.sx-admin-shell-enabled.sx-admin-shell-collapsed.sx-settings-app {
+    --sx-content-inset: 16px;
+    --sx-content-left: var(--sx-shell-width);
+    margin: 0 !important;
+    padding: var(--sx-admin-header-offset) 0 0 var(--sx-content-left) !important;
+    box-sizing: border-box;
+  }
+  body.sx-admin-shell-enabled.sx-admin-shell-collapsed,
+  body.sx-admin-shell-enabled.sx-admin-shell-collapsed.sx-settings-app {
+    --sx-content-left: var(--sx-shell-rail-width);
+  }
+  body.sx-admin-shell-enabled.sx-admin-shell-header-only,
+  body.sx-admin-shell-enabled.sx-admin-shell-header-only.sx-settings-app {
+    --sx-content-left: 0px;
+  }
+  body.sx-admin-shell-enabled .sx-admin-header {
+    left: var(--sx-content-left) !important;
+    right: 0;
+    border-radius: 0 !important;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+  body.sx-admin-shell-enabled > :is(
+    #sx-page-root, main.page, .page-shell, .page-wrap, .container,
+    .profile-shell, .shell, .main-content, .content-area
+  ),
+  body.sx-admin-shell-enabled.sx-settings-app > .shell {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: var(--sx-content-inset) var(--sx-content-inset) 32px !important;
+  }
+  body.sx-admin-shell-enabled #sx-page-root > :is(.container,.page-wrap,.page-shell,.shell) {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+@media screen and (max-width: 760px) {
+  body.sx-admin-shell-enabled,
+  body.sx-admin-shell-enabled.sx-admin-shell-collapsed,
+  body.sx-admin-shell-enabled.sx-settings-app,
+  body.sx-admin-shell-enabled.sx-admin-shell-collapsed.sx-settings-app {
+    --sx-content-left: 0px;
+    --sx-content-inset: 12px;
+  }
+}

@@ -93,7 +93,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Schoolix - Staff Management</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="schoolix-theme.css">
 <style>
@@ -163,7 +163,7 @@ input:focus, select:focus { outline: 2px solid rgba(37, 99, 235, 0.18); border-c
 .salary-breakdown-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 13px; border-bottom: 1px solid #edf2f7; }
 .salary-breakdown-head strong { display: block; font: 800 16px/1.25 "Sora", "Segoe UI", sans-serif; overflow-wrap: anywhere; }
 .salary-breakdown-head span { display: block; margin-top: 4px; color: #64748b; font-size: 12px; font-weight: 800; }
-.salary-status-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 5px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; font-size: 11px; font-weight: 900; white-space: nowrap; }
+.salary-status-pill { display: inline-flex; align-items: center; min-height: 26px; padding: 5px 9px; border-radius: 3px; background: #f1f5f9; color: #334155; font-size: 11px; font-weight: 900; white-space: nowrap; }
 .salary-status-pill.paid { background: #dcfce7; color: #166534; }
 .salary-status-pill.partial { background: #fef3c7; color: #92400e; }
 .salary-status-pill.unpaid { background: #fee2e2; color: #991b1b; }
@@ -188,7 +188,7 @@ input:focus, select:focus { outline: 2px solid rgba(37, 99, 235, 0.18); border-c
 .staff-main strong { display: block; font: 800 15px/1.2 "Sora", "Segoe UI", sans-serif; overflow-wrap: anywhere; }
 .staff-main small { display: block; color: #64748b; margin-top: 5px; font-size: 12px; overflow-wrap: anywhere; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.chip { display: inline-flex; align-items: center; min-height: 24px; padding: 4px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; font-size: 11px; font-weight: 900; letter-spacing: 0; }
+.chip { display: inline-flex; align-items: center; min-height: 24px; padding: 4px 8px; border-radius: 3px; background: #e2e8f0; color: #334155; font-size: 11px; font-weight: 900; letter-spacing: 0; }
 .chip.teacher { background: #dbeafe; color: #1e40af; }
 .chip.librarian { background: #dbeafe; color: #1d4ed8; }
 .chip.accountant { background: #dcfce7; color: #166534; }
@@ -234,8 +234,8 @@ input:focus, select:focus { outline: 2px solid rgba(37, 99, 235, 0.18); border-c
   .salary-breakdown-grid { grid-template-columns: 1fr; }
 }
 </style>
-<link rel="stylesheet" href="schoolix-polish.css">
-<link rel="stylesheet" href="admin-shell.css?v=fast-toggle-20261105">
+<link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
+<link rel="stylesheet" href="admin-shell.css?v=layout-20261207">
 <style id="staffProfessionalOverrides">
 body.sx-admin-app {
   background: #f3f6fb;
@@ -1419,6 +1419,6 @@ showSalaryLoader("Loading salary desk...");
 </script>
 <script type="module" src="access-control.js?v=accountant-guard-20260806-3"></script>
 <script src="schoolix-polish.js" defer></script>
-<script src="admin-shell.js?v=staff-loaders-20260806" defer></script>
+<script src="admin-shell.js?v=layout-20261207" defer></script>
 </body>
 </html>

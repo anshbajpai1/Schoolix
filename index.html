@@ -99,7 +99,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
     <title>Schoolix - Sign In</title>
     <link rel="icon" href="/schoolix-app-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/schoolix-app-icon.svg">
-    <link rel="modulepreload" href="/firebase-compat.js?v=local-gateway-20261114">
+    <link rel="modulepreload" href="/firebase-compat.js?v=applicant-status-20261208">
     <link rel="modulepreload" href="/supabase-config.js">
     <link rel="preload" href="/school-branding.js" as="script">
     <link rel="preload" href="/schoolix-app.css?v=navbar-20260721" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -751,7 +751,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             margin: 0 auto;
             padding: 26px 20px 22px;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
+            border-radius: 6px;
             background: rgba(19, 20, 31, 0.94);
             box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
         }
@@ -874,7 +874,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 
         body.is-native-app .mobile-brand-tag {
             padding: 6px 10px;
-            border-radius: 999px;
+            border-radius: 3px;
             border-color: rgba(45, 212, 191, 0.28);
             background: rgba(45, 212, 191, 0.1);
             color: #99f6e4;
@@ -1207,7 +1207,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 
         body.is-native-app .mobile-brand-tag {
             padding: 4px 10px;
-            border-radius: 999px;
+            border-radius: 3px;
             border: 1px solid rgba(37, 99, 235, 0.2);
             background: rgba(37, 99, 235, 0.08);
             color: #2563eb;
@@ -1234,7 +1234,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             margin: 0 auto;
             padding: 28px 24px 24px;
             border: 1px solid rgba(15, 23, 42, 0.08);
-            border-radius: 20px;
+            border-radius: 6px;
             background: #ffffff;
             box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
         }
@@ -1427,7 +1427,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
                 text-transform: none;
                 color: #60a5fa;
                 padding: 4px 10px;
-                border-radius: 999px;
+                border-radius: 3px;
                 border: 1px solid rgba(37, 99, 235, 0.35);
                 background: rgba(37, 99, 235, 0.10);
                 white-space: nowrap;
@@ -1635,7 +1635,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
             max-width: 420px;
             padding: 34px 32px 30px;
             border: 1px solid rgba(148, 163, 184, .22);
-            border-radius: 24px;
+            border-radius: 6px;
             background: #ffffff;
             box-shadow: 0 22px 54px rgba(15, 42, 88, .12);
         }
@@ -1755,7 +1755,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 
             body.sx-login-app .form-card {
                 padding: 26px 20px 22px;
-                border-radius: 20px;
+                border-radius: 6px;
                 box-shadow: 0 14px 32px rgba(15, 42, 88, .1);
             }
 
@@ -1849,13 +1849,14 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
         }
     </style>
     <link rel="preload" href="/schoolix-erp.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="schoolix-polish.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="schoolix-polish.css?v=layout-20261207" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="stylesheet" href="/login-neumorphic.css?v=login-neumorphic-20261118">
     <noscript>
       <link rel="stylesheet" href="/schoolix-erp.css">
-      <link rel="stylesheet" href="schoolix-polish.css">
+      <link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
       <link rel="stylesheet" href="/login-neumorphic.css?v=login-neumorphic-20261118">
     </noscript>
+<link rel="stylesheet" href="./applicant-status.css?v=20261208-fullscreen3">
 </head>
 <body class="sx-login-app auth-checking">
 <div id="sxPageLoader" class="sx-page-loader" role="status" aria-live="polite">
@@ -2033,7 +2034,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 <script src="school-branding.js" defer></script>
 <script src="/schoolix-app.js?v=navbar-20260721" defer></script>
 <script type="module">
-import { initializeApp } from "./firebase-compat.js?v=local-gateway-20261114";
+import { initializeApp } from "./firebase-compat.js?v=applicant-status-20261208";
 import {
     getAuth,
     signInWithEmailAndPassword,
@@ -2044,8 +2045,10 @@ import {
     GoogleAuthProvider,
     onAuthStateChanged,
     signOut
-} from "./firebase-compat.js?v=local-gateway-20261114";
-import { SUPABASE_URL } from "./supabase-config.js?v=local-gateway-20261114";
+} from "./firebase-compat.js?v=applicant-status-20261208";
+import { SUPABASE_URL } from "./supabase-config.js?v=applicant-status-20261208";
+import { renderApplicantStatus } from "./applicant-status.js?v=20261208-fullscreen3";
+const SIGNUP_REQUEST_URL = `${SUPABASE_URL}/functions/v1/school-signup-requests`;
 import {
     getFirestore,
     doc,
@@ -2056,7 +2059,7 @@ import {
     where,
     limit,
     setDoc
-} from "./firebase-compat.js?v=local-gateway-20261114";
+} from "./firebase-compat.js?v=applicant-status-20261208";
 
 const firebaseConfig = {
     apiKey: "",
@@ -2149,6 +2152,10 @@ function clearTeacherSession() {
 function userFacingAuthError(error, fallback = "Login failed. Please try again.") {
     const code = String(error?.code || "").toLowerCase();
     const messages = {
+        "invalid_credentials": "The email or password is incorrect.",
+        "email_not_confirmed": "Confirm your email address before signing in.",
+        "user_banned": "This account is not active. If you applied for a school, wait for super admin approval.",
+        "over_request_rate_limit": "Too many attempts. Please wait a moment and try again.",
         "auth/user-not-found": "The email or password is incorrect.",
         "auth/wrong-password": "The email or password is incorrect.",
         "auth/invalid-credential": "The email or password is incorrect.",
@@ -2160,6 +2167,39 @@ function userFacingAuthError(error, fallback = "Login failed. Please try again."
         "unavailable": "Schoolix is temporarily unavailable. Please try again shortly."
     };
     return messages[code] || window.SchoolixErrors?.message?.(error, fallback) || fallback;
+}
+
+let applicantRefreshTimer;
+async function showApplicantStatus(user) {
+    clearTimeout(applicantRefreshTimer);
+    const token = await user.getIdToken();
+    const response = await fetch(`${SIGNUP_REQUEST_URL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({ action: "myStatus" }),
+        cache: "no-store"
+    });
+    const result = await response.json().catch(() => ({}));
+    if (response.status === 404) return false;
+    if (!response.ok || !result.application) throw new Error(result.error || "Could not load your application status.");
+    const item = result.application;
+    if (item.status === "approved" && item.activated_at) return false;
+    const freshness = renderApplicantStatus(item, async () => {
+        clearTimeout(applicantRefreshTimer);
+        await signOut(auth);
+        location.reload();
+    });
+    const refresh = async () => {
+        try {
+            if (!await showApplicantStatus(user)) location.reload();
+        } catch (error) {
+            freshness.textContent = "Unable to refresh. Showing the last received status; retrying shortly.";
+            applicantRefreshTimer = setTimeout(refresh, 15000);
+        }
+    };
+    applicantRefreshTimer = setTimeout(refresh, 15000);
+    hideAuthGate();
+    return true;
 }
 
 async function requestPasswordResetEmail(email) {
@@ -2440,7 +2480,7 @@ async function findStudentRecord(identifier, options = {}) {
         /^\d+$/.test(normalized) ? Number(normalized) : null
     ]);
 
-    for (const docId of uniqueLookupValues([normalized, lowered, uppered])) {
+    for (const docId of options.parentOnly ? [] : uniqueLookupValues([normalized, lowered, uppered])) {
         try {
             const byIdDoc = await getDoc(doc(db, "users", docId));
             if (byIdDoc.exists() && (byIdDoc.data().role || "").toLowerCase() === "student") {
@@ -2451,7 +2491,7 @@ async function findStudentRecord(identifier, options = {}) {
         }
     }
 
-    const lookups = [
+    const lookups = options.parentOnly ? [] : [
         ["studentId", idValues],
         ["email", uniqueLookupValues([lowered, normalized])],
         ["authEmail", uniqueLookupValues([lowered, normalized])]
@@ -2484,7 +2524,7 @@ async function findStudentRecord(identifier, options = {}) {
 }
 
 async function loginStudent(identifier, password, options = {}) {
-    const student = await findStudentRecord(identifier, { parent: true });
+    const student = options.student || await findStudentRecord(identifier, { parent: true });
     if (!student) return { success: false, reason: "Student or parent record not found." };
     const authEmail = String(student.authEmail || student.email || "").trim().toLowerCase();
     if (!authEmail || authEmail.endsWith("@schoolix.student")) {
@@ -2609,6 +2649,7 @@ async function checkUserRoleAndRedirect(user) {
             window.location.href = "admin-signup.html";
             return;
         }
+        if (user.signupRequestId && await showApplicantStatus(user)) return;
         const docRef = await getDoc(doc(db, "users", user.uid));
         let data = docRef.exists() ? docRef.data() : null;
         if (!data) {
@@ -2684,14 +2725,13 @@ async function checkUserRoleAndRedirect(user) {
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const identifier = emailInput.value.trim();
-    const password = passwordInput.value.trim();
+    const password = passwordInput.value;
     if (!identifier || !password) { showError('Please fill all fields'); return; }
     showLoading(true);
 
-    const looksLikeEmail = identifier.includes("@") || identifier.toLowerCase().includes(".com") || identifier.toLowerCase().includes(".in");
+    const looksLikeEmail = identifier.includes("@");
 
     try {
-        let directAuthError = null;
         if (looksLikeEmail) {
             try {
                 const authId = identifier.toLowerCase();
@@ -2699,7 +2739,13 @@ loginForm.addEventListener('submit', async (e) => {
                 await checkUserRoleAndRedirect(cred.user);
                 return;
             } catch (error) {
-                directAuthError = error;
+                // Parent emails can be aliases for a student's login account.
+                if (!["invalid_credentials", "auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(error.code)) throw error;
+                const parentRecord = await findStudentRecord(identifier, { parent: true, parentOnly: true });
+                if (!parentRecord || !isParentIdentifier(identifier, parentRecord)) throw error;
+                const parentLogin = await loginStudent(identifier, password, { student: parentRecord });
+                if (!parentLogin.success) showError(parentLogin.reason);
+                return;
             }
         }
 
@@ -2715,8 +2761,7 @@ loginForm.addEventListener('submit', async (e) => {
                     : studentAuthError.message;
         }
 
-        const authError = directAuthError || new Error(studentLogin.reason || "Login failed");
-        showError(studentLogin.reason || userFacingAuthError(authError));
+        showError(studentLogin.reason || "Login failed. Please try again.");
     } catch (authError) {
         showError(userFacingAuthError(authError));
     } finally { showLoading(false); }
@@ -2779,7 +2824,7 @@ window.resetPassword = async () => {
     try {
         let emailToReset = identifier;
         if (!identifier.includes("@")) {
-            const student = await findStudentRecord(identifier, { parent: true });
+            const student = options.student || await findStudentRecord(identifier, { parent: true });
             if (!student) { showError('Student record not found'); return; }
             emailToReset = String(student.authEmail || student.email || "").trim();
             if (!emailToReset || emailToReset.endsWith("@schoolix.student")) {

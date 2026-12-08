@@ -105,7 +105,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
   <link rel="stylesheet" href="/schoolix-app.css?v=dark-portals-20261105-v34" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --bg:        #080d14;
@@ -391,7 +391,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
       display: flex; align-items: center; gap: 9px;
       background: var(--panel2);
       border: 1px solid var(--border);
-      border-radius: 99px;
+      border-radius: 3px;
       padding: 5px 14px 5px 6px;
       font-size: 13px; font-weight: 600;
       cursor: pointer;
@@ -478,7 +478,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
     .profile-photo-card {
       width: 118px;
       height: 118px;
-      border-radius: 24px;
+      border-radius: 6px;
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -505,7 +505,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
       padding: 3px 9px;
       background: rgba(79,144,255,0.1);
       border: 1px solid rgba(79,144,255,0.2);
-      border-radius: 99px;
+      border-radius: 3px;
       font-size: 11px; font-weight: 600; color: var(--blue);
       max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
@@ -793,7 +793,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
     /* --- BADGE --- */
     .badge {
       display: inline-flex; align-items: center;
-      padding: 4px 10px; border-radius: 99px;
+      padding: 4px 10px; border-radius: 3px;
       font-size: 11px; font-weight: 700;
       text-transform: none; letter-spacing: 0;
     }
@@ -1046,7 +1046,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 5px 11px;
       background: rgba(79,144,255,0.08); border: 1px solid rgba(79,144,255,0.15);
-      border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--blue);
+      border-radius: 3px; font-size: 12px; font-weight: 600; color: var(--blue);
     }
     .w-badge svg { width: 12px; height: 12px; }
 
@@ -1101,7 +1101,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
     .report-meta strong { color: var(--text); }
 
     .grade-pill {
-      padding: 8px 18px; border-radius: 99px;
+      padding: 8px 18px; border-radius: 3px;
       font-family: inherit; font-size: 20px; font-weight: 850; flex-shrink: 0;
     }
 
@@ -1464,7 +1464,7 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
-  <link rel="stylesheet" href="schoolix-polish.css">
+  <link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
   <link rel="stylesheet" href="schoolix-portal-dark.css?v=dark-portals-20261105-v34">
   <link rel="stylesheet" href="notice-panel.css?v=notices-20260720">
 </head>

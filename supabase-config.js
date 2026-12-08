@@ -1,10 +1,11 @@
 // Browser traffic goes through the Schoolix gateway. Local static previews
-// (for example VS Code on port 3002) use the Node gateway on port 3001.
+// Static previews use the Node gateway on port 3002.
 const browserLocation = globalThis.location;
-const isLocalPreview = ["localhost", "127.0.0.1"].includes(String(browserLocation?.hostname || "").toLowerCase());
-const isLocalGateway = String(browserLocation?.hostname || "").toLowerCase() === "localhost" && browserLocation?.port === "3001";
+const isLocalPreview = ["localhost", "127.0.0.1", "[::1]"].includes(String(browserLocation?.hostname || "").toLowerCase());
+// Express replaces this marker only when it serves the config itself.
+const isLocalGateway = "__SCHOOLIX_SAME_ORIGIN_GATEWAY__" === "enabled";
 const localGatewayOrigin = isLocalPreview && !isLocalGateway
-  ? `${browserLocation.protocol}//localhost:3001`
+  ? `${browserLocation.protocol}//127.0.0.1:3002`
   : "";
 export const SUPABASE_URL = `${localGatewayOrigin}/api/supabase`;
 

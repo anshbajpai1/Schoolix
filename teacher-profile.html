@@ -97,13 +97,14 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 <title>Staff Profile | Schoolix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="teacher-profile.css">
-<link rel="stylesheet" href="schoolix-polish.css">
-<link rel="stylesheet" href="admin-shell.css?v=fast-toggle-20261105">
-<link rel="stylesheet" href="schoolix-portal-dark.css?v=light-sidebar-20261105">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+
+<link rel="stylesheet" href="schoolix-polish.css?v=layout-20261207">
+<link rel="stylesheet" href="admin-shell.css?v=layout-20261207">
+
+<link rel="stylesheet" href="teacher-profile.css?v=profile-theme-20261207b">
 </head>
-<body class="sx-admin-app sx-dark-portal" data-sx-title="Staff Profile">
+<body class="sx-admin-app sx-staff-profile" data-sx-title="Staff Profile">
 <div id="sxPageLoader" class="sx-page-loader" role="status" aria-live="polite">
   <section class="dots-container" aria-label="Loading page">
     <div class="dot"></div>
@@ -257,6 +258,6 @@ html.sx-page-loading body > :not(#sxPageLoader):not(script):not(style) {
 <script type="module" src="teacher-profile.js"></script>
 <script type="module" src="access-control.js"></script>
 <script src="schoolix-polish.js" defer></script>
-<script src="admin-shell.js?v=navbar-20260721" defer></script>
+<script src="admin-shell.js?v=layout-20261207" defer></script>
 </body>
 </html>

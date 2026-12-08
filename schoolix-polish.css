@@ -14,7 +14,7 @@
   --sx-polish-primary-soft: #eef4ff;
   --sx-polish-success: #168255;
   --sx-polish-danger: #c2413a;
-  --sx-polish-radius: 8px;
+  --sx-polish-radius: 6px;
   --sx-polish-shadow: 0 8px 22px rgba(16, 24, 40, 0.08);
 }
 
@@ -217,7 +217,7 @@ html.sx-page-loading .sx-page-loader {
 .sx-sk-search-pill {
   width: 180px;
   height: 32px;
-  border-radius: 9999px;
+  border-radius: 3px;
 }
 
 .sx-sk-icon-btn {
@@ -438,7 +438,7 @@ html.sx-page-loading .sx-page-loader {
 .sx-sk-status-badge {
   width: 64px;
   height: 20px;
-  border-radius: 9999px;
+  border-radius: 3px;
   flex-shrink: 0;
 }
 
@@ -769,10 +769,10 @@ tbody > tr[hidden] {
   --sx-workspace-primary-hover: #1849a9;
   --sx-workspace-success: #067647;
   --sx-workspace-danger: #b42318;
-  --sx-polish-radius: 9px;
+  --sx-polish-radius: 6px;
   --sx-radius: 9px;
-  --sx-control-radius: 7px;
-  --sx-modal-radius: 13px;
+  --sx-control-radius: 4px;
+  --sx-modal-radius: 6px;
 }
 
 html, body {
@@ -838,7 +838,7 @@ input:focus, select:focus, textarea:focus, .form-control:focus {
 /* Pills become compact status labels, never oversized capsules. */
 .badge, .chip, .tag, .pill, .status-badge, .count-badge, .role-badge,
 .status-chip, .filter-chip, .sx-chip, .sx-tag {
-  border-radius: 999px !important;
+  border-radius: 3px !important;
   box-shadow: none !important;
 }
 
@@ -867,7 +867,7 @@ tr:hover td { background: #fcfcfd !important; }
   }
 }
 
-/* Consistent soft geometry across the shared application UI. */
+/* Consistent compact corners across the shared application UI. */
 .card, .panel, .content-card, .stat-card, .summary-card, .metric-card,
 .info-card, .form-card, .table-card, .dashboard-card, .section-card,
 .widget, .control-card, .table-wrapper, .sx-chart-card,
@@ -1423,7 +1423,7 @@ body.sx-admin-app[data-sx-title="Students"] .top-bar .btn-primary {
 
 /* Students workspace uses the full content rail instead of stopping at a desktop max-width. */
 body.sx-admin-app[data-sx-title="Students"] {
-  padding-right: 12px !important;
+  padding-right: 0 !important;
 }
 
 body.sx-admin-app[data-sx-title="Students"] :is(#sx-page-root, #sx-page-root > .container) {
@@ -1458,8 +1458,8 @@ body.sx-admin-app[data-sx-title="Students"] :is(#sx-page-root, #sx-page-root > .
   --sx-glass-shadow: 0 8px 28px rgba(31, 55, 91, .10), inset 0 1px 0 rgba(255, 255, 255, .72);
 }
 
-html:not(:has(body.sx-dark-portal)),
-body:not(.sx-dark-portal) {
+html:not(:has(body.sx-dark-portal, body.sx-staff-profile, body.sx-students-workspace)),
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) {
   background-color: #eaf0f8 !important;
   background-image:
     radial-gradient(circle at 8% 4%, rgba(75, 126, 245, .22), transparent 32%),
@@ -1470,7 +1470,7 @@ body:not(.sx-dark-portal) {
   background-attachment: fixed !important;
 }
 
-body:not(.sx-dark-portal) :is(
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(
   .page, .page-shell, .app-shell, .app-container, .main-content, .content-area,
   .dashboard-container, .dashboard-shell, .driver-shell, .library-main
 ) {
@@ -1478,7 +1478,7 @@ body:not(.sx-dark-portal) :is(
   background-image: none !important;
 }
 
-body:not(.sx-dark-portal) :is(
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(
   .card, .panel, .content-card, .stat-card, .summary-card, .metric-card,
   .info-card, .form-card, .table-card, .dashboard-card, .section-card,
   .widget, .control-card, .table-wrapper, .sx-chart-card, .filter-card,
@@ -1491,7 +1491,7 @@ body:not(.sx-dark-portal) :is(
 
 }
 
-body:not(.sx-dark-portal) :is(.navbar,.topbar,.top-bar,.header,.app-header,.page-header,.library-page-topbar,.notice-page-topbar) {
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(.navbar,.topbar,.top-bar,.header,.app-header,.page-header,.library-page-topbar,.notice-page-topbar) {
   background: rgba(255, 255, 255, .76) !important;
   border-color: rgba(255, 255, 255, .82) !important;
   box-shadow: 0 5px 20px rgba(31, 55, 91, .08) !important;
@@ -1499,7 +1499,7 @@ body:not(.sx-dark-portal) :is(.navbar,.topbar,.top-bar,.header,.app-header,.page
 
 }
 
-body:not(.sx-dark-portal) :is(.sidebar,.side-nav,.navigation,.nav-panel,.library-sidebar,.notice-sidebar) {
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(.sidebar,.side-nav,.navigation,.nav-panel,.library-sidebar,.notice-sidebar) {
   background: rgba(255, 255, 255, .74) !important;
   border-color: rgba(255, 255, 255, .78) !important;
   box-shadow: 8px 0 26px rgba(31, 55, 91, .09) !important;
@@ -1507,22 +1507,22 @@ body:not(.sx-dark-portal) :is(.sidebar,.side-nav,.navigation,.nav-panel,.library
 
 }
 
-body:not(.sx-dark-portal) :is(input,select,textarea,.form-control,.search-input,.filter-select) {
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(input,select,textarea,.form-control,.search-input,.filter-select) {
   background: rgba(255, 255, 255, .67) !important;
   border-color: rgba(148, 163, 184, .34) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.72) !important;
 }
 
-body:not(.sx-dark-portal) :is(input,select,textarea,.form-control,.search-input,.filter-select):focus {
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(input,select,textarea,.form-control,.search-input,.filter-select):focus {
   background: rgba(255, 255, 255, .92) !important;
 }
 
-body:not(.sx-dark-portal) :is(table,.table) { background: rgba(255, 255, 255, .44) !important; }
-body:not(.sx-dark-portal) th { background: rgba(241, 245, 249, .78) !important; }
-body:not(.sx-dark-portal) td { background-color: rgba(255, 255, 255, .30) !important; }
-body:not(.sx-dark-portal) tr:hover td { background-color: rgba(239, 246, 255, .72) !important; }
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(table,.table) { background: rgba(255, 255, 255, .44) !important; }
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) th { background: rgba(241, 245, 249, .78) !important; }
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) td { background-color: rgba(255, 255, 255, .30) !important; }
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) tr:hover td { background-color: rgba(239, 246, 255, .72) !important; }
 
-body:not(.sx-dark-portal) :is(.modal-content,.modal-card,.modal-box,.dialog-content,.dialog-box,.popup-content,.popup-card) {
+body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(.modal-content,.modal-card,.modal-box,.dialog-content,.dialog-box,.popup-content,.popup-card) {
   background: rgba(255, 255, 255, .86) !important;
   border-color: rgba(255, 255, 255, .9) !important;
   box-shadow: 0 24px 70px rgba(22, 39, 70, .24), inset 0 1px 0 #fff !important;
@@ -1541,7 +1541,7 @@ body.sx-login-app :is(.panel-left,.panel-right,.form-card,.mobile-brand) {
 }
 
 @media (max-width: 760px) {
-  body:not(.sx-dark-portal) :is(
+  body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(
     .card, .panel, .content-card, .stat-card, .summary-card, .metric-card,
     .info-card, .form-card, .table-card, .dashboard-card, .section-card,
     .widget, .control-card, .table-wrapper, .sx-chart-card, [class*="-card"]
@@ -1551,9 +1551,168 @@ body.sx-login-app :is(.panel-left,.panel-right,.form-card,.mobile-brand) {
 
   }
 
-  body:not(.sx-dark-portal) :is(.navbar,.topbar,.top-bar,.header,.app-header,.page-header,.library-page-topbar,.notice-page-topbar,.sidebar,.side-nav,.library-sidebar) {
+  body:not(.sx-dark-portal):not(.sx-staff-profile):not(.sx-students-workspace) :is(.navbar,.topbar,.top-bar,.header,.app-header,.page-header,.library-page-topbar,.notice-page-topbar,.sidebar,.side-nav,.library-sidebar) {
 
 
   }
 }
 
+
+/* Compact corner scale for the Students workspace. */
+body.sx-admin-app[data-sx-title="Students"] {
+  --student-radius: 4px;
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --sx-polish-radius: 6px;
+  --sx-control-radius: 4px;
+  --sx-modal-radius: 6px;
+}
+
+body.sx-admin-app[data-sx-title="Students"] :is(
+  .btn, .page-btn, .tab-btn, .attendance-filter,
+  input:not([type="radio"]):not([type="checkbox"]),
+  select, textarea
+) {
+  border-radius: 4px !important;
+}
+
+body.sx-admin-app[data-sx-title="Students"] :is(
+  .controls, .promotion-banner, .stat-card, .insight-card,
+  .students-grid, .pagination, .modal-content, .hero-actions,
+  .security-panel, .chart-empty, #studentLoadNotice, #studentStatusToast
+) {
+  border-radius: 6px !important;
+}
+
+body.sx-admin-app[data-sx-title="Students"] :is(
+  .hero-eyebrow, .hero-chip, .selection-pill, .students-summary-badge,
+  .tc-badge, .percentage-display, .status-present, .status-absent,
+  .status-half, .status-noclass, .stat-trend, .security-panel__badge
+) {
+  border-radius: 3px !important;
+}
+
+body.sx-admin-app[data-sx-title="Students"] :is(
+  .students-header, .student-row, .modal-header, .tabs,
+  .students-summary, .mini-progress, .mini-progress > span
+) {
+  border-radius: 0 !important;
+}
+
+
+/* Site-wide geometry for controls, labels and working surfaces. */
+html body :is(
+  button, .btn, .button, [role="button"], a[class*="btn"],
+  .back-link, .tab-btn, .page-btn, .filter-chip,
+  input:not([type="radio"]):not([type="checkbox"]),
+  select, textarea, .form-control, .search-input, .filter-select
+) {
+  border-radius: 4px !important;
+}
+
+html body :is(
+  .badge, .chip, .tag, .pill, .status-badge, .count-badge, .role-badge,
+  .status-chip, .sx-chip, .sx-tag, .selection-pill, .students-summary-badge,
+  .tc-badge, .percentage-display, .stat-trend, .hero-chip, .hero-eyebrow,
+  .status-present, .status-absent, .status-half, .status-noclass
+) {
+  border-radius: 3px !important;
+}
+
+html body :is(
+  .card, .panel, .content-card, .stat-card, .summary-card, .metric-card,
+  .info-card, .form-card, .table-card, .dashboard-card, .section-card,
+  .widget, .control-card, .table-wrapper, .table-container,
+  .modal-content, .modal-box, .modal-card, .dialog, .dialog-content,
+  .controls, .insight-card, .students-grid, .pagination,
+  .dropdown-menu, .toast, .notice, .alert
+) {
+  border-radius: 6px !important;
+}
+
+html body :is(table, thead, tbody, th, td, .table-header, .students-header, .student-row) {
+  border-radius: 0 !important;
+}
+
+html body input[type="radio"] {
+  border-radius: 50% !important;
+}
+html body input[type="checkbox"] {
+  border-radius: 3px !important;
+}
+
+/* Students text contrast across the roster, analytics and profile dialogs. */
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] { --text:#182230; --muted:#475467; --border:#dce2ea; background:#f5f6f8 !important; color:#182230 !important; background-image:none !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.controls,.stat-card,.insight-card,.students-grid,.pagination,.modal-content,.modal-header) { background:#fff !important; color:#182230 !important; border-color:#dce2ea !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .top-bar { background:#172b4d !important; color:#fff !important; border-color:#243e63 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .top-bar::before, body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .top-bar::after { display:none; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .top-bar :is(h1,h2,h3,strong) { color:#fff !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .top-bar :is(p,.hero-eyebrow,.hero-chip,.hero-meta,.hero-metric span) { color:#e2e8f0 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .top-bar :is(.hero-eyebrow,.hero-chip,.hero-metric,.hero-meta) { background:#243e63 !important; border-color:#607998 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.control-kicker,.insight-kicker,.stat-label,.filter-field>span,.detail-field label,.insight-note,.student-secondary,.student-meta-item,.student-info small,.pagination-info,.chart-column-label,.chart-column-meta) { color:#475467 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.student-primary>span:first-child,.stat-number,.student-info,.legend-item,.chart-empty,.modal-content) { color:#182230 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.students-header,.calendar-head,th) { background:#f2f4f7 !important; color:#475467 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.student-row,td) { background:#fff !important; color:#344054 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .student-row:hover, body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] tr:hover td { background:#f8fafc !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .student-cell::before { color:#475467 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(input,select,textarea) { color:#182230 !important; background:#fff !important; border-color:#cbd2dc !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(input,textarea)::placeholder { color:#667085 !important; opacity:1; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.btn-primary,.page-btn.active,.tab-btn.active) { background:#1d4ed8 !important; color:#fff !important; border-color:#1d4ed8 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.btn-secondary,.page-btn:not(.active),.tab-btn:not(.active)) { background:#fff !important; color:#344054 !important; border-color:#cbd2dc !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .top-bar .btn-secondary { background:#243e63 !important; color:#fff !important; border-color:#607998 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .btn-danger { background:#b42318 !important; color:#fff !important; border-color:#b42318 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .btn-success { background:#067647 !important; color:#fff !important; border-color:#067647 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.status-present,.percentage-excellent) { background:#ecfdf3 !important; color:#027a48 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.status-half,.percentage-average) { background:#fffaeb !important; color:#93370d !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.status-absent,.percentage-poor) { background:#fef3f2 !important; color:#b42318 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.percentage-good,.selection-pill,.students-summary-badge) { background:#eef4ff !important; color:#1e40af !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] :is(.status-noclass,.tc-badge,.stat-trend) { background:#f2f4f7 !important; color:#344054 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .attendance-filter.is-active { background:#eef4ff !important; color:#1e40af !important; border-color:#1d4ed8 !important; }
+body.sx-admin-app.sx-students-workspace[data-sx-title="Students"] .page-btn:disabled { background:#f2f4f7 !important; color:#667085 !important; }
+
+
+/* Align role-specific workspaces with their existing navigation frame. */
+@media screen {
+  body.sx-dark-portal .main-area > .topbar {
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+  body.sx-dark-portal .main-area > .page-content {
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 16px 16px 32px !important;
+  }
+  body.sx-dark-portal .page-content > .shell,
+  .library-main > .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .library-main {
+    min-width: 0;
+    padding: 16px !important;
+  }
+  .library-page-topbar {
+    border-radius: 0 !important;
+    margin-top: 0 !important;
+  }
+  body.sx-accountant-shell-enabled .sx-accountant-header {
+    border-radius: 0 !important;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none !important;
+  }
+}
+@media screen and (max-width: 760px) {
+  body.sx-dark-portal .main-area > .page-content,
+  .library-main {
+    padding: 12px 12px 24px !important;
+  }
+}

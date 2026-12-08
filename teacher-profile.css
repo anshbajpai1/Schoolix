@@ -12,10 +12,10 @@
   --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.16);
   --text: #101828;
   --muted: #667085;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
   --ring: 0 0 0 4px rgba(36, 87, 255, 0.16);
 }
 
@@ -239,7 +239,7 @@ a:focus-visible {
   min-height: 32px;
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
+  border-radius: 3px;
   padding: 7px 11px;
   font-size: 12px;
   font-weight: 800;
@@ -655,7 +655,7 @@ a:focus-visible {
 
 .calendar-status {
   width: fit-content;
-  border-radius: 999px;
+  border-radius: 3px;
   padding: 5px 8px;
   font-size: 11px;
   font-weight: 800;
@@ -1123,4 +1123,85 @@ a:focus-visible {
   .profile-layout {
     grid-template-columns: 280px 1fr;
   }
+}
+
+
+/* Staff profile palette, scoped to the profile workspace and its dialogs. */
+html:root { color-scheme: light; }
+body.sx-staff-profile {
+  --primary: #1d4ed8;
+  --primary-strong: #1e40af;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --background: #f5f6f8;
+  --text: #182230;
+  --muted: #475467;
+  --border: #dce2ea;
+  --shadow: 0 1px 3px rgba(16, 24, 40, .05);
+  --shadow-lg: 0 16px 48px rgba(16, 24, 40, .16);
+  background: #f5f6f8 !important;
+  color: #182230 !important;
+  background-image: none !important;
+}
+body.sx-staff-profile :is(.card, .metric, .modal-panel, .document-card, .calendar-day, .timeline-item) {
+  background: #ffffff !important;
+  border-color: #dce2ea !important;
+  color: #182230 !important;
+  backdrop-filter: none !important;
+  box-shadow: var(--shadow) !important;
+}
+body.sx-staff-profile .hero-bg,
+body.sx-staff-profile .profile-hero::after { display: none; }
+body.sx-staff-profile .profile-hero { border-top: 3px solid #1d4ed8 !important; }
+body.sx-staff-profile .hero-copy h1 { color: #182230 !important; }
+body.sx-staff-profile :is(.eyebrow, .kicker) { color: #475467; }
+body.sx-staff-profile .hero-subline span:not(.status-badge),
+body.sx-staff-profile .hero-tags span {
+  background: #f2f4f7;
+  color: #344054;
+  border-color: #e4e7ec;
+}
+body.sx-staff-profile :is(.back-link, .btn-light, .icon-btn, .doc-action) {
+  background: #ffffff !important;
+  color: #344054 !important;
+  border-color: #cbd2dc !important;
+}
+body.sx-staff-profile :is(.back-link, .btn-light, .icon-btn, .doc-action):hover {
+  background: #f2f4f7 !important;
+  border-color: #98a2b3 !important;
+}
+body.sx-staff-profile .btn-primary {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+}
+body.sx-staff-profile .btn-primary:hover { background: #1e40af !important; }
+body.sx-staff-profile .doc-action.danger {
+  background: #fef3f2 !important;
+  color: #b42318 !important;
+  border-color: #fecdca !important;
+}
+body.sx-staff-profile :is(.teacher-photo-xl, .teacher-photo-lg) {
+  background: #eef4ff;
+  color: #1e40af;
+  border-color: #c7d7f4;
+  box-shadow: none;
+}
+body.sx-staff-profile :is(.summary-row, .detail-item, .empty-state) {
+  background: #f8fafc;
+  border-color: #e4e7ec;
+  color: #344054;
+}
+body.sx-staff-profile :is(table, .data-table) { background: #ffffff !important; }
+body.sx-staff-profile th { background: #f2f4f7 !important; color: #475467 !important; }
+body.sx-staff-profile td { background: #ffffff !important; color: #344054 !important; }
+body.sx-staff-profile tr:hover td { background: #f8fafc !important; }
+body.sx-staff-profile .calendar-head { background: #f2f4f7; color: #475467; }
+body.sx-staff-profile .form-tab.active { background: #eaf1ff; color: #1e40af; }
+body.sx-staff-profile .status-badge.status-active { background: #ecfdf3; color: #027a48; border-color: #a6f4c5; }
+body.sx-staff-profile .status-badge.status-leave { background: #fffaeb; color: #93370d; border-color: #fedf89; }
+body.sx-staff-profile .status-badge.status-removed { background: #fef3f2; color: #b42318; border-color: #fecdca; }
+body.sx-staff-profile :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
 }

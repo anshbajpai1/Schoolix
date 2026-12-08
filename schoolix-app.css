@@ -368,7 +368,7 @@ html.is-native-app #downloadAndroidApp {
   width: min(430px, 100%);
   padding: 30px;
   border: 1px solid rgba(175, 204, 255, .25);
-  border-radius: 20px;
+  border-radius: 6px;
   color: #eaf2ff;
   background: #0f1f40;
   box-shadow: 0 24px 64px rgba(0, 0, 0, .35);

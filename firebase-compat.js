@@ -1,4 +1,4 @@
-import { SUPABASE_URL } from "./supabase-config.js?v=local-gateway-20261114";
+import { SUPABASE_URL } from "./supabase-config.js?v=applicant-status-20261208";
 
 const FIRESTORE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/schoolix-firestore`;
 const LEGACY_LOGIN_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/legacy-firebase-login`;
@@ -399,6 +399,8 @@ function makeFirebaseUser(user, mappedUid = "") {
   return {
     uid: mappedUid || user.id,
     supabaseUid: user.id,
+    appRole: user.app_metadata?.role || "",
+    signupRequestId: user.app_metadata?.signupRequestId || "",
     email: user.email,
     displayName: user.user_metadata?.full_name || user.user_metadata?.name || user.email || "",
     photoURL: user.user_metadata?.avatar_url || null,
@@ -419,6 +421,7 @@ function makeFirebaseUser(user, mappedUid = "") {
 
 async function resolveFirebaseUser(user) {
   if (!user) return null;
+  if (user.app_metadata?.role === "pending_school_owner") return makeFirebaseUser(user);
   // Supabase user_metadata is editable by the account holder. Only app_metadata
   // is a trusted legacy-UID bridge; older accounts without it are recovered by
   // their auth UUID or an unambiguous profile lookup below.
@@ -625,7 +628,8 @@ export async function signInWithEmailAndPassword(_auth, email, password) {
   rpcReadCache.clear();
   let { data, error } = await client.auth.signInWithPassword({ email, password });
   if (error) {
-    const legacyResponse = await fetch(LEGACY_LOGIN_FUNCTION_URL, {
+    if (error.code !== "invalid_credentials") throw error;
+    const legacyResponse = await fetchWithTimeout(LEGACY_LOGIN_FUNCTION_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -634,9 +638,8 @@ export async function signInWithEmailAndPassword(_auth, email, password) {
     });
     const legacyData = await legacyResponse.json().catch(() => ({}));
     if (!legacyResponse.ok || !legacyData.success) {
-      const loginError = new Error(legacyData.error || error.message || "Invalid login credentials");
-      loginError.code = error.code || "auth/invalid-credential";
-      throw loginError;
+      if (legacyResponse.status === 401 && /invalid email or password/i.test(legacyData.error || "")) throw error;
+      throw requestError(legacyResponse, legacyData, "Unable to complete sign-in");
     }
     ({ data, error } = await client.auth.signInWithPassword({ email, password }));
     if (error) throw error;

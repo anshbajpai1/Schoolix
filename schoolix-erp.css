@@ -82,7 +82,7 @@ body.sx-login-app .hero-tag {
   background: var(--erp-primary-soft) !important;
   border-color: #d8e5ff !important;
   color: var(--erp-primary-strong) !important;
-  border-radius: 999px !important;
+  border-radius: 3px !important;
 }
 
 body.sx-login-app .hero-tag-dot {
@@ -300,7 +300,7 @@ body.sx-admin-app .hero-badge {
   align-self: center;
   background: var(--erp-primary-soft) !important;
   border: 1px solid #d8e5ff !important;
-  border-radius: 999px !important;
+  border-radius: 3px !important;
   color: var(--erp-primary-strong) !important;
   margin: 0 !important;
   padding: 8px 12px !important;
@@ -517,7 +517,7 @@ body.sx-admin-tool .topbar-badge {
   background: var(--erp-primary-soft) !important;
   border: 1px solid #d8e5ff !important;
   color: var(--erp-primary-strong) !important;
-  border-radius: 999px !important;
+  border-radius: 3px !important;
   text-transform: none !important;
 }
 
