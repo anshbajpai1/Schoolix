@@ -606,9 +606,29 @@ function updatePortfolioSummary(schools = []) {
     const state = subscriptionState(school);
     return state.status === "past_due" || state.expired || state.blocked || school.access === false;
   }).length;
-  ui.getElementById("summaryTotal").textContent = schools.length.toLocaleString("en-IN");
-  ui.getElementById("summaryActive").textContent = active.toLocaleString("en-IN");
-  ui.getElementById("summaryAttention").textContent = attention.toLocaleString("en-IN");
+  [
+    ["summaryTotal", schools.length],
+    ["summaryActive", active],
+    ["summaryAttention", attention]
+  ].forEach(([id, value]) => {
+    const metric = ui.getElementById(id);
+    metric.textContent = value.toLocaleString("en-IN");
+    metric.classList.remove("metric-loading");
+    metric.removeAttribute("aria-label");
+  });
+}
+
+function setPortfolioUnavailable() {
+  ["summaryTotal", "summaryActive", "summaryAttention"].forEach((id) => {
+    const metric = ui.getElementById(id);
+    metric.textContent = "\u2014";
+    metric.classList.remove("metric-loading");
+    metric.removeAttribute("aria-label");
+  });
+  const countBadge = ui.getElementById("schoolCount");
+  countBadge.textContent = "Unavailable";
+  countBadge.classList.remove("is-loading");
+  countBadge.setAttribute("aria-busy", "false");
 }
 
 function applySchoolFilters() {
@@ -636,6 +656,8 @@ async function loadSchools() {
     });
 
     countBadge.textContent = schools.length + " school" + (schools.length !== 1 ? "s" : "");
+    countBadge.classList.remove("is-loading");
+    countBadge.setAttribute("aria-busy", "false");
     updatePortfolioSummary(schools);
 
     if (!schools.length) {
@@ -691,6 +713,7 @@ async function loadSchools() {
     }).join("");
     applySchoolFilters();
   } catch(e) {
+    setPortfolioUnavailable();
     list.innerHTML = `<div class="empty-state">Failed to load schools.</div>`;
     console.error(e);
   }
