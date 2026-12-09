@@ -61,6 +61,7 @@ let signupInProgress = false;
 let signupRequests = [];
 let selectedSignupRequestId = "";
 let requestRefreshTimer = null;
+let schoolLoadRequestId = 0;
 
 function setRequestMode(enabled, ownerChosePassword = false) {
   ui.getElementById("manualPasswordField").style.display = enabled ? "none" : "";
@@ -645,10 +646,15 @@ function applySchoolFilters() {
 async function loadSchools() {
   const list = ui.getElementById("schoolList");
   const countBadge = ui.getElementById("schoolCount");
-  list.innerHTML = `<div class="empty-state">Loading...</div>`;
+  const requestId = ++schoolLoadRequestId;
+  countBadge.setAttribute("aria-busy", "true");
+  if (!list.querySelector(".school-card")) {
+    list.innerHTML = `<div class="empty-state">Loading schools…</div>`;
+  }
 
   try {
     const snap = await getDocs(collection(db, "users"));
+    if (requestId !== schoolLoadRequestId) return;
     const schools = [];
     snap.forEach(d => {
       const data = d.data();
@@ -665,16 +671,12 @@ async function loadSchools() {
       return;
     }
 
-    const metricEntries = await Promise.all(schools.map(async (school) => [school.uid, await loadSchoolMetrics(school.uid)]));
-    const metricsBySchool = Object.fromEntries(metricEntries);
-
     list.innerHTML = schools.map(s => {
       const subscription = subscriptionState(s);
       const on = s.access !== false && !subscription.blocked;
       const portfolioStatus = !on ? "blocked" : (subscription.status === "past_due" ? "attention" : "active");
       const ini = initials(s.schoolName);
       const featOn = s.features ? Object.values(s.features).filter(Boolean).length : FEATURES.length;
-      const metrics = metricsBySchool[s.uid] || {};
       return `
       <div class="school-card" id="card-${s.uid}" data-status="${portfolioStatus}" data-search="${escapeHtml(`${s.schoolName || ""} ${s.email || ""} ${s.adminEmail || ""}`).toLowerCase()}">
         <div class="card-main">
@@ -690,10 +692,10 @@ async function loadSchools() {
           </div>
         </div>
         <div class="school-card-stats">
-          <div class="school-card-stat"><strong>${metrics.students || 0}</strong><span>Students</span></div>
-          <div class="school-card-stat"><strong>${metrics.teachers || 0}</strong><span>Teachers</span></div>
-          <div class="school-card-stat"><strong>${metrics.todayEmails || 0}</strong><span>Mails today</span></div>
-          <div class="school-card-stat"><strong>${metrics.writeEstimate || 0}</strong><span>Ops today</span></div>
+          <div class="school-card-stat"><strong class="metric-loading" data-school-metric="students" aria-label="Loading student count"><span class="metric-skeleton" aria-hidden="true"></span></strong><span>Students</span></div>
+          <div class="school-card-stat"><strong class="metric-loading" data-school-metric="teachers" aria-label="Loading teacher count"><span class="metric-skeleton" aria-hidden="true"></span></strong><span>Teachers</span></div>
+          <div class="school-card-stat"><strong class="metric-loading" data-school-metric="todayEmails" aria-label="Loading email count"><span class="metric-skeleton" aria-hidden="true"></span></strong><span>Mails today</span></div>
+          <div class="school-card-stat"><strong class="metric-loading" data-school-metric="writeEstimate" aria-label="Loading operations count"><span class="metric-skeleton" aria-hidden="true"></span></strong><span>Ops today</span></div>
         </div>
         <div class="card-actions">
           <button class="btn ${on ? 'btn-toggle-on' : 'btn-toggle-off'}"
@@ -712,10 +714,37 @@ async function loadSchools() {
       </div>`;
     }).join("");
     applySchoolFilters();
+    void loadSchoolCardMetrics(schools, requestId);
   } catch(e) {
+    if (requestId !== schoolLoadRequestId) return;
     setPortfolioUnavailable();
     list.innerHTML = `<div class="empty-state">Failed to load schools.</div>`;
     console.error(e);
+  }
+}
+
+async function loadSchoolCardMetrics(schools, requestId) {
+  const batchSize = 3;
+  for (let start = 0; start < schools.length; start += batchSize) {
+    const batch = schools.slice(start, start + batchSize);
+    const results = await Promise.all(batch.map(async (school) => {
+      try {
+        return [school.uid, await loadSchoolMetrics(school.uid)];
+      } catch (_) {
+        return [school.uid, null];
+      }
+    }));
+    if (requestId !== schoolLoadRequestId) return;
+    results.forEach(([uid, metrics]) => {
+      const card = ui.getElementById(`card-${uid}`);
+      if (!card) return;
+      card.querySelectorAll("[data-school-metric]").forEach((metric) => {
+        const key = metric.dataset.schoolMetric;
+        metric.textContent = metrics ? Number(metrics[key] || 0).toLocaleString("en-IN") : "\u2014";
+        metric.classList.remove("metric-loading");
+        metric.removeAttribute("aria-label");
+      });
+    });
   }
 }
 
