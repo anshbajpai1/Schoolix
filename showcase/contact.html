@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Contact the Schoolix team by phone, WhatsApp or email.">
+  <title>Contact | Schoolix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module">
+    import { ERP_URL } from "./config.js";
+    document.querySelectorAll(".erp-link").forEach((link) => { link.href = ERP_URL; link.target = "_blank"; link.rel = "noopener noreferrer"; });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</head>
+<body class="legal-page contact-page">
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="./index.html" aria-label="Schoolix home"><span class="brand-icon">S</span><span>schoolix</span></a><nav class="main-nav" aria-label="Main navigation"><a href="./index.html#platform">Platform</a><a href="./index.html#pricing">Pricing</a><a href="./index.html#how-it-works">How it works</a><a href="./terms-and-conditions.html">Terms</a></nav><div class="header-actions"><a class="login-link erp-link" href="#">ERP login <span aria-hidden="true">↗</span></a><a class="button button-small" href="./index.html#request">Request access</a></div></div></header>
+  <main id="content" class="contact-main page-width">
+    <section class="contact-heading"><a class="back-link" href="./index.html">← Back to Schoolix</a><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Talk to the<br><span>Schoolix team.</span></h1><p>Questions about a school workspace, plans or getting started? Choose the channel that works best for you.</p></section>
+    <section class="contact-grid" aria-label="Contact options">
+      <article class="contact-card"><span class="contact-icon" aria-hidden="true">☎</span><span class="contact-label">CALL US</span><h2>Speak with our team</h2><p>Call us on the Schoolix contact number.</p><a class="contact-value" href="tel:+919792182828">+91 97921 82828 <span>↗</span></a></article>
+      <article class="contact-card contact-whatsapp"><span class="contact-icon" aria-hidden="true">◉</span><span class="contact-label">WHATSAPP</span><h2>Message us directly</h2><p>Start a WhatsApp conversation with our team.</p><a class="button" href="https://wa.me/919792182828" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a></article>
+      <article class="contact-card"><span class="contact-icon" aria-hidden="true">@</span><span class="contact-label">EMAIL</span><h2>Send us an email</h2><p>Share your question and school details by email.</p><a class="contact-value email-value" href="mailto:schoolixteam@gmail.com">schoolixteam@gmail.com <span>↗</span></a></article>
+    </section>
+    <aside class="contact-next"><div><span class="eyebrow">READY TO GET STARTED?</span><h2>Request a school workspace</h2><p>Tell us about your school and the plan you are interested in.</p></div><a class="button" href="./index.html#request">Request access <span aria-hidden="true">↗</span></a></aside>
+  </main>
+  <footer class="site-footer"><div class="page-width footer-inner"><a class="brand" href="./index.html"><span class="brand-icon">S</span><span>schoolix</span></a><p>One connected workspace for better school days.</p><div class="footer-links"><a href="./index.html#platform">Platform</a><a href="./index.html#pricing">Pricing</a><a href="./contact.html">Contact</a><a href="./terms-and-conditions.html">Terms &amp; conditions</a><a class="erp-link" href="#">ERP login ↗</a></div><small>© <span id="year"></span> Schoolix</small></div></footer>
+</body>
+</html>
