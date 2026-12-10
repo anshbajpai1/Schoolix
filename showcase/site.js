@@ -9,6 +9,11 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const form = document.getElementById("requestForm");
 const status = document.getElementById("formStatus");
 const expiry = form.elements.requestedExpiry;
+document.querySelectorAll("[data-plan]").forEach((link) => {
+  link.addEventListener("click", () => {
+    form.elements.requestedPlan.value = link.dataset.plan;
+  });
+});
 const today = new Date();
 today.setDate(today.getDate() + 1);
 expiry.min = today.toISOString().slice(0, 10);
