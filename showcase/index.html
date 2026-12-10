@@ -11,18 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./site.js"></script>
+  <script type="module" src="./navigation.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Schoolix home"><span class="brand-icon">S</span><span>schoolix</span></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#platform">Platform</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#request">For schools</a>
-        <a href="./contact.html">Contact</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#top">Home</a><a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#how-it-works">How it works</a><a href="#request">For schools</a><a href="./contact.html">Contact</a><a href="./terms-and-conditions.html">Terms</a>
+        <a class="mobile-nav-action erp-link" href="#">ERP login ↗</a><a class="mobile-nav-action mobile-request" href="#request">Request access ↗</a>
       </nav>
       <div class="header-actions"><a class="login-link erp-link" href="#">ERP login <span aria-hidden="true">↗</span></a><a class="button button-small" href="#request">Request access</a></div>
     </div>
