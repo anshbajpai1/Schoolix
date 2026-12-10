@@ -5,50 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f9fc">
   <meta name="description" content="Schoolix brings school administration, academics, finance and communication into one connected workspace.">
-  <title>Schoolix — Run your school with clarity</title>
+  <title>Schoolix — A clearer way to run your school</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to main content</a>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Schoolix home"><span class="brand-icon">S</span><span>schoolix</span></a>
-    <nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#how-it-works">How it works</a><a href="#request">For schools</a></nav>
-    <div class="header-actions"><a class="text-link erp-link" href="#">ERP login <span aria-hidden="true">↗</span></a><a class="button button-small" href="#request">Request access</a></div>
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Schoolix home"><span class="brand-icon">S</span><span>schoolix</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#platform">Platform</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#request">For schools</a>
+      </nav>
+      <div class="header-actions"><a class="login-link erp-link" href="#">ERP login <span aria-hidden="true">↗</span></a><a class="button button-small" href="#request">Request access</a></div>
+    </div>
   </header>
 
   <main id="top">
-    <section class="hero page-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> A connected school workspace</span>
-        <h1>Every school day,<br><em>better organised.</em></h1>
-        <p class="hero-lede">Schoolix keeps the people and processes behind your school in one clear system. Less time moving between registers, spreadsheets and messages. More time focused on students.</p>
-        <div class="hero-actions"><a class="button" href="#request">Request your school workspace <span aria-hidden="true">↗</span></a><a class="button-secondary" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a></div>
-        <div class="hero-note"><span class="note-line"></span> Built for owners, administrators, staff, students and parents.</div>
-      </div>
-      <div class="hero-preview" aria-label="Illustration of the Schoolix management dashboard">
-        <div class="preview-top"><span class="preview-logo">S</span><span>School overview</span><span class="preview-pill">Today</span></div>
-        <div class="preview-body"><div class="preview-side"><span class="active">Overview</span><span>Students</span><span>Teachers</span><span>Attendance</span><span>Finance</span><span>Library</span></div><div class="preview-content"><div class="preview-heading"><strong>Good morning, Schoolix</strong><small>Your school at a glance</small></div><div class="preview-cards"><div><small>Students</small><strong>1,284</strong><i class="blue"></i></div><div><small>Attendance</small><strong>94.2%</strong><i class="mint"></i></div><div><small>Staff</small><strong>86</strong><i class="amber"></i></div></div><div class="preview-chart"><div class="chart-label"><strong>Attendance trend</strong><span>This week</span></div><div class="bars"><i style="height:56%"></i><i style="height:77%"></i><i style="height:64%"></i><i style="height:86%"></i><i style="height:73%"></i><i style="height:94%"></i><i style="height:81%"></i></div></div><div class="preview-row"><span>Upcoming and recent activity</span><span class="row-dots">● ● ●</span></div></div></div>
-        <div class="preview-caption">A clearer picture of your school, every day.</div>
+    <section id="content" class="hero">
+      <div class="hero-inner page-width">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> The school operations platform</span>
+          <h1>A clearer way<br>to run your <span>school.</span></h1>
+          <p class="hero-lede">Bring administration, academics, finance and communication together in one connected workspace—so your team can spend less time chasing information and more time supporting students.</p>
+          <div class="hero-actions"><a class="button" href="#request">Set up your school <span aria-hidden="true">↗</span></a><a class="button-secondary" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a></div>
+          <div class="hero-note"><span class="note-check" aria-hidden="true">✓</span> Built for school owners, teams, teachers, students and parents.</div>
+        </div>
+
+        <div class="hero-visual" role="img" aria-label="Illustrative Schoolix school administration dashboard">
+          <div class="visual-label"><span class="visual-label-dot"></span> A connected school workspace</div>
+          <div class="dashboard-window">
+            <div class="dashboard-topbar"><div class="dashboard-brand"><span class="mini-brand">S</span><span>Schoolix</span></div><span class="dashboard-school">Greenfield Academy <b>⌄</b></span><span class="dashboard-avatar">GA</span></div>
+            <div class="dashboard-layout">
+              <aside class="dashboard-sidebar" aria-label="Dashboard preview navigation"><span class="side-active"><i>▦</i> Overview</span><span><i>♙</i> Students</span><span><i>✓</i> Attendance</span><span><i>▤</i> Academics</span><span><i>₹</i> Finance</span><span><i>⚙</i> Settings</span></aside>
+              <div class="dashboard-main">
+                <div class="dashboard-heading"><div><small>SCHOOL OVERVIEW</small><h2>Good morning, Admin</h2><p>Here is what is happening at your school.</p></div><span class="today-pill">Today <b>⌄</b></span></div>
+                <div class="dashboard-metrics"><article><span>Students</span><strong>1,284</strong><small class="metric-blue">● School enrolment</small></article><article><span>Attendance</span><strong>94.2%</strong><small class="metric-green">● Today so far</small></article><article><span>Staff</span><strong>86</strong><small class="metric-amber">● Across departments</small></article></div>
+                <article class="chart-card"><div class="chart-head"><div><strong>Attendance overview</strong><small>Weekly school summary</small></div><span>This week <b>⌄</b></span></div><div class="chart-area"><div class="chart-y"><span>100%</span><span>75%</span><span>50%</span></div><div class="chart-plot"><div class="chart-gridline"></div><div class="chart-gridline"></div><div class="chart-gridline"></div><div class="chart-bars"><i style="--bar:58%"></i><i style="--bar:77%"></i><i style="--bar:66%"></i><i style="--bar:87%"></i><i style="--bar:73%"></i><i style="--bar:94%"></i><i style="--bar:82%"></i></div><div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></article>
+                <div class="dashboard-foot"><span><i class="foot-dot blue-dot"></i> Academics</span><span><i class="foot-dot green-dot"></i> Communication</span><span class="updated-label">Updated just now</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="visual-caption">Illustrative school dashboard</p>
+        </div>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Platform benefits"><span>One connected platform</span><span>Role based access</span><span>Web and Android</span><span>School specific workspace</span></section>
+    <section class="trust-strip" aria-label="Platform highlights"><div class="page-width trust-inner"><span><b>01</b> One connected workspace</span><span><b>02</b> Role based access</span><span><b>03</b> Web and Android</span><span><b>04</b> School specific setup</span></div></section>
 
-    <section id="platform" class="section section-features"><div class="section-intro"><span class="eyebrow">THE PLATFORM</span><h2>Everything your school needs to stay in sync.</h2><p>From the front office to the classroom, Schoolix brings everyday work together in a practical, easy to use system.</p></div><div class="feature-grid">
-      <article class="feature-card"><span class="feature-icon">01</span><h3>Students & admissions</h3><p>Keep student profiles, admissions, documents and academic history organised in one place.</p></article>
-      <article class="feature-card"><span class="feature-icon">02</span><h3>Attendance & academics</h3><p>Manage daily attendance, timetables, subjects, report cards and classroom workflows.</p></article>
-      <article class="feature-card"><span class="feature-icon">03</span><h3>Fees & accounts</h3><p>Track collections, payment records, dues, ledgers and school financial operations.</p></article>
-      <article class="feature-card"><span class="feature-icon">04</span><h3>People & payroll</h3><p>Support teachers and staff with profiles, attendance, salaries and dedicated portals.</p></article>
-      <article class="feature-card"><span class="feature-icon">05</span><h3>Communication</h3><p>Share notices and updates with the right people across your school community.</p></article>
-      <article class="feature-card"><span class="feature-icon">06</span><h3>Library & transport</h3><p>Run book circulation, vehicles, routes and the supporting operations around them.</p></article>
+    <section id="platform" class="section page-width">
+      <div class="section-intro"><span class="eyebrow">THE PLATFORM</span><h2>Less juggling.<br><span>More moving forward.</span></h2><p>Give your school one practical system for the everyday work that keeps learning and operations on track.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">01</span><h3>Students & admissions</h3><p>Keep student profiles, admissions, documents and academic history organised in one place.</p><a href="#request" aria-label="Learn about students and admissions">Learn more <span>↗</span></a></article>
+        <article class="feature-card"><span class="feature-icon icon-green">02</span><h3>Attendance & academics</h3><p>Manage daily attendance, timetables, subjects, report cards and classroom workflows.</p><a href="#request" aria-label="Learn about attendance and academics">Learn more <span>↗</span></a></article>
+        <article class="feature-card"><span class="feature-icon icon-amber">03</span><h3>Fees & accounts</h3><p>Track collections, payment records, dues, ledgers and school financial operations.</p><a href="#request" aria-label="Learn about fees and accounts">Learn more <span>↗</span></a></article>
+        <article class="feature-card"><span class="feature-icon icon-teal">04</span><h3>People & payroll</h3><p>Support teachers and staff with profiles, attendance, salaries and dedicated portals.</p><a href="#request" aria-label="Learn about people and payroll">Learn more <span>↗</span></a></article>
+        <article class="feature-card"><span class="feature-icon icon-slate">05</span><h3>School communication</h3><p>Share notices and updates with the right people across your school community.</p><a href="#request" aria-label="Learn about school communication">Learn more <span>↗</span></a></article>
+        <article class="feature-card"><span class="feature-icon icon-blue">06</span><h3>Library & transport</h3><p>Run book circulation, vehicles, routes and the supporting operations around them.</p><a href="#request" aria-label="Learn about library and transport">Learn more <span>↗</span></a></article>
+      </div>
+    </section>
+
+    <section class="roles-section"><div class="page-width roles-inner"><div class="roles-copy"><span class="eyebrow eyebrow-light">MADE FOR THE WHOLE SCHOOL</span><h2>One school.<br><span>The right view for everyone.</span></h2><p>Each person gets a focused workspace for their responsibilities, while your school keeps its records connected.</p><a class="light-link" href="#request">Find the right setup for your school <span>↗</span></a></div><div class="role-list"><div><span class="role-number">01</span><span>School owners & administrators</span><b>↗</b></div><div><span class="role-number">02</span><span>Teachers & staff</span><b>↗</b></div><div><span class="role-number">03</span><span>Students & parents</span><b>↗</b></div><div><span class="role-number">04</span><span>Accounts, library & transport teams</span><b>↗</b></div></div></div></section>
+
+    <section id="how-it-works" class="section steps-section page-width"><div class="section-intro"><span class="eyebrow">GETTING STARTED</span><h2>A straightforward path<br><span>to your workspace.</span></h2></div><div class="steps"><article><span class="step-number">01</span><div class="step-line"></div><h3>Tell us about your school</h3><p>Share your school details, choose a plan and request the access validity you need.</p></article><article><span class="step-number">02</span><div class="step-line"></div><h3>We review your request</h3><p>The Schoolix team reviews your details and confirms the account setup.</p></article><article><span class="step-number">03</span><div class="step-line"></div><h3>Sign in after approval</h3><p>Verify your email, then use your chosen password to access your school workspace.</p></article></div></section>
+
+    <section id="request" class="request-section"><div class="page-width request-inner"><div class="request-copy"><span class="eyebrow eyebrow-light">START WITH SCHOOLIX</span><h2>Let's set up<br>your school.</h2><p>Tell us a little about your school. Our team will review your request and help prepare a workspace that fits.</p><div class="request-points"><span><i>✓</i> Your own school workspace</span><span><i>✓</i> Plan and validity reviewed before activation</span><span><i>✓</i> Choose your password securely</span></div><div class="request-contact"><span>Already have an account?</span><a class="erp-link" href="#">Sign in to Schoolix <b>↗</b></a></div></div>
+      <form id="requestForm" class="request-form" novalidate><div class="form-heading"><div><span class="form-step">SCHOOL ACCESS REQUEST</span><h3>Tell us about your school</h3><p>Fields marked * are required.</p></div><span class="form-lock" aria-label="Your information is handled securely">✓</span></div>
+        <div class="form-grid">
+          <label>School name *<input name="schoolName" maxlength="120" autocomplete="organization" placeholder="e.g. Greenfield Academy" required></label>
+          <label>Your name *<input name="ownerName" maxlength="100" autocomplete="name" placeholder="Full name" required></label>
+          <label>Work email *<input name="email" type="email" maxlength="160" autocomplete="email" placeholder="you@school.com" required></label>
+          <label>Phone number *<input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+          <label>City *<input name="city" maxlength="90" autocomplete="address-level2" placeholder="City" required></label>
+          <label>State *<input name="state" maxlength="90" autocomplete="address-level1" placeholder="State" required></label>
+          <label>Interested plan *<select name="requestedPlan" required><option value="">Select a plan</option><option>Starter</option><option>Growth</option><option>Enterprise</option></select></label>
+          <label>Requested validity until *<input name="requestedExpiry" type="date" required><small>Choose the date through which you want access.</small></label>
+          <label class="full">Approx. students <input name="studentCount" maxlength="30" placeholder="Optional"></label>
+          <label>Create password *<input name="password" type="password" minlength="10" maxlength="72" autocomplete="new-password" placeholder="At least 10 characters" required><small>Use at least 10 characters.</small></label>
+          <label>Confirm password *<input name="confirmPassword" type="password" minlength="10" maxlength="72" autocomplete="new-password" placeholder="Re-enter password" required></label>
+          <label class="full">Anything we should know? <textarea name="message" rows="3" maxlength="1000" placeholder="Optional"></textarea></label>
+        </div>
+        <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        <button class="button submit-button" type="submit">Send access request <span aria-hidden="true">↗</span></button>
+        <p class="form-footnote">Verify your email after submitting. Sign-in is enabled once your request is approved.</p>
+      </form>
     </div></section>
-
-    <section class="roles-section"><div><span class="eyebrow">MADE FOR THE WHOLE SCHOOL</span><h2>One school. The right view for everyone.</h2><p>Schoolix gives each role a focused workspace while keeping the underlying records connected.</p></div><div class="role-list"><span>School owners & administrators <b>↗</b></span><span>Teachers & staff <b>↗</b></span><span>Students & parents <b>↗</b></span><span>Accounts, library & transport teams <b>↗</b></span></div></section>
-
-    <section id="how-it-works" class="section steps-section"><div class="section-intro"><span class="eyebrow">GETTING STARTED</span><h2>A straightforward path to your workspace.</h2></div><div class="steps"><div><strong>01</strong><h3>Tell us about your school</h3><p>Send your school details, requested validity and choose your login password.</p></div><div><strong>02</strong><h3>We review your request</h3><p>The Schoolix super admin reviews your requirements and confirms the account setup.</p></div><div><strong>03</strong><h3>Sign in after approval</h3><p>Once approved, use your email and the password you chose to open your school admin panel.</p></div></div></section>
-
-    <section id="request" class="request-section"><div class="request-copy"><span class="eyebrow">START WITH SCHOOLIX</span><h2>Let's set up your school.</h2><p>Share a few details and our team will review your request. Your requested validity date goes directly into the super admin review queue.</p><div class="request-points"><span>✓ Your own school workspace</span><span>✓ Plan and validity reviewed before activation</span><span>✓ Choose your password securely now</span></div><a class="text-link erp-link" href="#">Already have an account? Sign in ↗</a></div><form id="requestForm" class="request-form" novalidate><div class="form-heading"><h3>Request access</h3><p>Fields marked * are required.</p></div><div class="form-grid"><label>School name *<input name="schoolName" maxlength="120" autocomplete="organization" required></label><label>Your name *<input name="ownerName" maxlength="100" autocomplete="name" required></label><label>Work email *<input name="email" type="email" maxlength="160" autocomplete="email" required></label><label>Phone number *<input name="phone" type="tel" maxlength="30" autocomplete="tel" required></label><label>City *<input name="city" maxlength="90" autocomplete="address-level2" required></label><label>State *<input name="state" maxlength="90" autocomplete="address-level1" required></label><label>Interested plan *<select name="requestedPlan" required><option value="">Select a plan</option><option>Starter</option><option>Growth</option><option>Enterprise</option></select></label><label>Requested validity until *<input name="requestedExpiry" type="date" required><small>Choose the date through which you want access.</small></label><label class="full">Approx. students<input name="studentCount" maxlength="30" placeholder="Optional"></label><label>Create password *<input name="password" type="password" minlength="10" maxlength="72" autocomplete="new-password" required><small>At least 10 characters. You will use this after approval.</small></label><label>Confirm password *<input name="confirmPassword" type="password" minlength="10" maxlength="72" autocomplete="new-password" required></label><label class="full">Anything we should know?<textarea name="message" rows="3" maxlength="1000" placeholder="Optional"></textarea></label></div><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p id="formStatus" class="form-status" role="status" aria-live="polite"></p><button class="button submit-button" type="submit">Send request <span aria-hidden="true">↗</span></button><p class="form-footnote">Your password stays private. Verify your email from the link we send you; sign-in unlocks after approval.</p></form></section>
   </main>
-  <footer><a class="brand" href="#top"><span class="brand-icon">S</span><span>schoolix</span></a><p>One connected workspace for better school days.</p><a class="erp-link" href="#">ERP login ↗</a><small>© <span id="year"></span> Schoolix</small></footer>
+
+  <footer class="site-footer"><div class="page-width footer-inner"><a class="brand" href="#top"><span class="brand-icon">S</span><span>schoolix</span></a><p>One connected workspace for better school days.</p><div class="footer-links"><a href="#platform">Platform</a><a href="#how-it-works">How it works</a><a class="erp-link" href="#">ERP login ↗</a></div><small>© <span id="year"></span> Schoolix</small></div></footer>
 </body>
 </html>
