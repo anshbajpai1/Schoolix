@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Request a Schoolix school workspace for your team.">
+  <title>Request School Access | Schoolix</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./site.js"></script>
+  <script type="module" src="./navigation.js"></script>
+  <script type="module" src="./request.js"></script>
+</head>
+<body class="request-page">
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="./index.html" aria-label="Schoolix home"><span class="brand-icon">S</span><span>schoolix</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"></button><nav class="main-nav" id="primaryNav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./index.html#platform">Platform</a><a href="./index.html#pricing">Pricing</a><a href="./index.html#how-it-works">How it works</a><a href="./contact.html">Contact</a><a href="./terms-and-conditions.html">Terms</a><a class="mobile-nav-action erp-link" href="#">ERP login</a><a class="mobile-nav-action mobile-request" href="./request-access.html">Request access</a></nav><div class="header-actions"><a class="login-link erp-link" href="#">ERP login </a><a class="button button-small" href="./request-access.html">Request access</a></div></div></header>
+  <main id="content" class="request-main">
+    <section id="request" class="request-section"><div class="page-width request-inner"><div class="request-copy"><a class="back-link request-back" href="./index.html">← Back to Schoolix</a><span class="eyebrow eyebrow-light">START WITH SCHOOLIX</span><h1>Let's set up<br>your school.</h1><p>Tell us a little about your school. Our team will review your request and help prepare a workspace that fits.</p><div class="request-points"><span><i>✓</i> Your own school workspace</span><span><i>✓</i> Plan and validity reviewed before activation</span><span><i>✓</i> Choose your password securely</span></div><div class="request-contact"><span>Already have an account?</span><a class="erp-link" href="#">Sign in to Schoolix </a></div></div>
+      <form id="requestForm" class="request-form" novalidate><div class="form-heading"><div><span class="form-step">SCHOOL ACCESS REQUEST</span><h2>Tell us about your school</h2><p>Fields marked * are required.</p></div><span class="form-lock" aria-label="Your information is handled securely">✓</span></div>
+        <div class="form-grid">
+          <label>School name *<input name="schoolName" maxlength="120" autocomplete="organization" placeholder="e.g. Greenfield Academy" required></label>
+          <label>Your name *<input name="ownerName" maxlength="100" autocomplete="name" placeholder="Full name" required></label>
+          <label>Work email *<input name="email" type="email" maxlength="160" autocomplete="email" placeholder="you@school.com" required></label>
+          <label>Phone number *<input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+          <label>City *<input name="city" maxlength="90" autocomplete="address-level2" placeholder="City" required></label>
+          <label>State *<input name="state" maxlength="90" autocomplete="address-level1" placeholder="State" required></label>
+          <label>Interested plan *<select name="requestedPlan" required><option value="">Select a plan</option><option>Starter</option><option>Growth</option><option>Enterprise</option></select></label>
+          <label>Requested validity until *<input name="requestedExpiry" type="date" required><small>Choose the date through which you want access.</small></label>
+          <label class="full">Approx. students <input name="studentCount" maxlength="30" placeholder="Optional"></label>
+          <label>Create password *<input name="password" type="password" minlength="10" maxlength="72" autocomplete="new-password" placeholder="At least 10 characters" required><small>Use at least 10 characters.</small></label>
+          <label>Confirm password *<input name="confirmPassword" type="password" minlength="10" maxlength="72" autocomplete="new-password" placeholder="Re-enter password" required></label>
+          <label class="full">Anything we should know? <textarea name="message" rows="3" maxlength="1000" placeholder="Optional"></textarea></label>
+        </div>
+        <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        <button class="button submit-button" type="submit">Send access request </button>
+        <p class="form-footnote">Verify your email after submitting. Sign-in is enabled once your request is approved.</p>
+      </form>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="page-width footer-inner"><a class="brand" href="./index.html"><span class="brand-icon">S</span><span>schoolix</span></a><p>One connected workspace for better school days.</p><div class="footer-links"><a href="./index.html#platform">Platform</a><a href="./index.html#pricing">Pricing</a><a href="./contact.html">Contact</a><a href="./terms-and-conditions.html">Terms &amp; conditions</a><a class="erp-link" href="#">ERP login</a></div><small>© <span id="year"></span> Schoolix</small></div></footer>
+</body>
+</html>
