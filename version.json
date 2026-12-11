@@ -1,9 +1,12 @@
 {
-  "versionCode": 120,
-  "versionName": "5.5.0",
+  "versionCode": 121,
+  "versionName": "5.5.1",
   "forceUpdate": false,
-  "message": "Fixes teacher notifications, aligns the teacher panel on phones, and adds swipe-to-open navigation in the Android app.",
+  "message": "Includes the latest Schoolix website and a dedicated school access request page.",
   "changelog": [
+    "Bundles the latest responsive Schoolix showcase pages into the Android app, including pricing, contact, terms, and the dedicated school access request form.",
+    "Adds the showcase hamburger navigation with active-page highlighting and tighter, more consistent page spacing.",
+    "Refines typography, pricing descriptions, and consistent line icons across the showcase pages.",
     "Shows teacher notifications reliably inside the notification bell on the website and Android app.",
     "Aligns the teacher notification bell, session controls, profile, summary, and mobile header.",
     "Adds a right-swipe gesture from the left edge to open the sidebar in the Android app.",
@@ -71,5 +74,5 @@
     "Hides Download Latest Android App inside the APK while keeping it visible on the website.",
     "Adds pull-down-to-refresh on native app pages with a refresh indicator."
   ],
-  "apkUrl": "https://schoolix-48107.web.app/dist/Schoolix-download?v=120"
+  "apkUrl": "https://schoolix-48107.web.app/dist/Schoolix-download?v=121"
 }

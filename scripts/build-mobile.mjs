@@ -7,6 +7,7 @@ const args = process.argv.slice(2);
 const outArg = args.find((arg) => arg.startsWith("--out="));
 const out = path.join(root, outArg ? outArg.slice("--out=".length) : "www");
 const keepWebLoader = args.includes("--web-loader");
+const includeShowcase = keepWebLoader || args.includes("--include-showcase");
 const runtimeEnv = await loadRuntimeEnv(root);
 
 const files = [
@@ -273,9 +274,9 @@ for (const file of files) {
 
 // Keep a working local/ERP fallback while the showcase can also be deployed
 // independently at the configured SCHOOLIX_SHOWCASE_URL.
-if (keepWebLoader) {
+if (includeShowcase) {
   await mkdir(path.join(out, "showcase"), { recursive: true });
-  for (const file of ["index.html", "style.css", "site.js", "config.js"]) {
+  for (const file of ["index.html", "style.css", "site.js", "navigation.js", "request-access.html", "request.js", "contact.html", "terms-and-conditions.html", "config.js"]) {
     await copyFile(path.join(root, "showcase", file), path.join(out, "showcase", file));
   }
 }
