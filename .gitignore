@@ -33,3 +33,6 @@ android/build/
 tempcoderunnerfile.js
 tmp-*.js
 scripts/*backup*.json
+
+# Local Netlify folder
+.netlify

@@ -140,12 +140,12 @@ function ownerSetupBaseUrl(value: unknown) {
     try {
       const url = new URL(requested);
       if ((["127.0.0.1", "localhost"].includes(url.hostname) && url.protocol === "http:")
-        || (["schoolixerp.netlify.app", "schoolix-48107.web.app", "schoolix-48107.firebaseapp.com"].includes(url.hostname) && url.protocol === "https:")) {
+        || (["schoolixerp2.netlify.app", "schoolixerp.netlify.app", "schoolix-48107.web.app", "schoolix-48107.firebaseapp.com"].includes(url.hostname) && url.protocol === "https:")) {
         return url.origin;
       }
     } catch { /* Use configured production URL. */ }
   }
-  return (Deno.env.get("PASSWORD_RESET_BASE_URL") || "https://schoolixerp.netlify.app").replace(/\/+$/, "");
+  return "https://schoolixerp2.netlify.app";
 }
 
 async function emailOwnerSetup(email: string, ownerName: string, schoolName: string, link: string) {
