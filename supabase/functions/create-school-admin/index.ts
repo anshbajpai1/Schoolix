@@ -140,12 +140,12 @@ function ownerSetupBaseUrl(value: unknown) {
     try {
       const url = new URL(requested);
       if ((["127.0.0.1", "localhost"].includes(url.hostname) && url.protocol === "http:")
-        || (["schoolix-48107.web.app", "schoolix-48107.firebaseapp.com"].includes(url.hostname) && url.protocol === "https:")) {
+        || (["schoolixerp.netlify.app", "schoolix-48107.web.app", "schoolix-48107.firebaseapp.com"].includes(url.hostname) && url.protocol === "https:")) {
         return url.origin;
       }
     } catch { /* Use configured production URL. */ }
   }
-  return (Deno.env.get("PASSWORD_RESET_BASE_URL") || "https://schoolix-48107.web.app").replace(/\/+$/, "");
+  return (Deno.env.get("PASSWORD_RESET_BASE_URL") || "https://schoolixerp.netlify.app").replace(/\/+$/, "");
 }
 
 async function emailOwnerSetup(email: string, ownerName: string, schoolName: string, link: string) {
@@ -257,6 +257,40 @@ Deno.serve(async (req) => {
   try {
     const caller = await getCaller(req);
     const payload = await req.json().catch(() => ({}));
+    if (cleanText(payload.action) === "deleteSchoolLogin") {
+      const uid = cleanText(payload.uid);
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uid) || uid === caller.uid) {
+        return jsonResponse({ error: "Invalid school login" }, 400);
+      }
+      const profiles = await restRows(`schoolix_users?id=eq.${uid}&select=*&limit=1`);
+      const profile = profiles[0];
+      if (!profile || profile.role !== "admin" || profile.school_id !== uid || profile.auth_uid !== uid) {
+        return jsonResponse({ error: "School admin login not found" }, 404);
+      }
+      const email = normalizeEmail(profile.email);
+      if (!email || email === SUPER_ADMIN_EMAIL) return jsonResponse({ error: "Protected or invalid login" }, 403);
+      const authResponse = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${uid}`, { headers: serviceHeaders() });
+      const authUser = await authResponse.json().catch(() => ({}));
+      if (!authResponse.ok || normalizeEmail(authUser.email) !== email) {
+        return jsonResponse({ error: "Unable to verify the school login" }, 409);
+      }
+      // Block access before removing the authentication identity. Preserve school records.
+      await restRows(`schoolix_schools?id=eq.${uid}`, { method: "PATCH", body: JSON.stringify({ access: false, email: null }) });
+      const schools = await restRows(`firestore_documents?path=eq.${encodeURIComponent(`schools/${uid}`)}&select=data&limit=1`);
+      if (schools[0]?.data) {
+        const school = { ...schools[0].data, access: false, adminEmail: null };
+        await restRows(`firestore_documents?path=eq.${encodeURIComponent(`schools/${uid}`)}`, {
+          method: "PATCH", body: JSON.stringify({ data: school, updated_at: new Date().toISOString() }),
+        });
+        await restRows(`schoolix_schools?id=eq.${uid}`, { method: "PATCH", body: JSON.stringify({ data: school }) });
+      }
+      await restRows(`school_signup_requests?or=(auth_uid.eq.${uid},provisioned_uid.eq.${uid})`, { method: "DELETE" });
+      const deleted = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${uid}`, { method: "DELETE", headers: serviceHeaders() });
+      if (!deleted.ok) throw new Error("Authentication deletion failed. Contact support to finish removing this login.");
+      await restRows(`firestore_documents?path=eq.${encodeURIComponent(`users/${uid}`)}`, { method: "DELETE" });
+      await restRows(`schoolix_users?id=eq.${uid}`, { method: "DELETE" });
+      return jsonResponse({ success: true });
+    }
     if (cleanText(payload.action) === "finishOwnerApproval") {
       const requestId = cleanText(payload.requestId);
       if (!/^[0-9a-f-]{36}$/i.test(requestId)) return jsonResponse({ error: "Invalid school request" }, 400);

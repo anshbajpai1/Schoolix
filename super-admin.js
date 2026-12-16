@@ -1030,10 +1030,16 @@ window.saveFeatures = async () => {
 // ---- DELETE SCHOOL ----
 window.deleteSchool = async (uid, name) => {
   if (!isAuthorizedSuperAdmin(auth.currentUser)) return showToast("Unauthorized access.", "error");
-  if (!confirm(`Delete "${name}"?\n\nThis will remove their admin access permanently.`)) return;
+  if (!confirm(`Delete the admin login for "${name}"?\n\nThe login and its email will be permanently removed. School records will be retained and access blocked.`)) return;
   try {
-    await deleteDoc(doc(db, "users", uid));
-    showToast(`"${name}" deleted`);
+    const token = await auth.currentUser.getIdToken(true);
+    const response = await fetch(CREATE_SCHOOL_ADMIN_URL, {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ action: "deleteSchoolLogin", uid }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Unable to delete school login.");
+    showToast(`Login for "${name}" deleted`);
     loadSchools();
   } catch(e) { showToast(e.message, "error"); }
 };
