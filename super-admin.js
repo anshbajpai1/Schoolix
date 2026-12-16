@@ -41,6 +41,8 @@ const ICONS = {
 };
 
 const FEATURES = [
+  { key: "fees", label: "Fees", desc: "Fee collection and accounts", icon: ICONS.payroll, color: "rgba(34,197,94,0.12)" },
+  { key: "studentPortal", label: "Student login", desc: "Student and parent portal access", icon: ICONS.students, color: "rgba(20,184,166,0.12)" },
   { key: "dashboard",      label: "Dashboard",      desc: "Main overview & stats",       icon: ICONS.dashboard, color: "rgba(59,110,248,0.12)"  },
   { key: "teachers",       label: "Teachers",        desc: "Teacher management module",   icon: ICONS.teachers, color: "rgba(59,130,246,0.12)" },
   { key: "students",       label: "Students",        desc: "Student records & profiles",  icon: ICONS.students, color: "rgba(20,184,166,0.12)"  },
@@ -53,6 +55,16 @@ const FEATURES = [
   { key: "announcements",  label: "Announcements",   desc: "School-wide notices",         icon: ICONS.announcements, color: "rgba(59,130,246,0.12)"  },
   { key: "settings",       label: "Settings",        desc: "School config & branding",    icon: ICONS.settings, color: "rgba(100,116,139,0.12)" },
 ];
+function applyPlanSelection(plan) {
+  const growth = ["dashboard", "students", "fees", "teachers", "studentPortal", "attendance", "timetable", "reports", "announcements", "settings"];
+  const starter = ["dashboard", "students", "fees"];
+  FEATURES.forEach(feature => {
+    const input = ui.getElementById("feat-" + feature.key);
+    if (input) input.checked = plan === "Enterprise" || (plan === "Growth" ? growth : starter).includes(feature.key);
+  });
+  updateModuleCount();
+}
+ui.getElementById("subscriptionPlan")?.addEventListener("change", event => applyPlanSelection(event.target.value));
 // ---- CURRENT MODAL STATE ----
 let currentUID = null;
 let currentData = null;
@@ -374,7 +386,7 @@ window.signup = async () => {
       return;
     }
 
-    // Default: all features ON
+    // The provisioning service applies the selected plan permissions.
     const defaultFeatures = {};
     FEATURES.forEach(f => defaultFeatures[f.key] = true);
 

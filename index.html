@@ -2301,6 +2301,8 @@ const FEATURE_LABELS = {
     students: "Students",
     attendance: "Attendance",
     payroll: "Payroll",
+    fees: "Fees",
+    studentPortal: "Student login",
     reports: "Reports",
     announcements: "Announcements",
     settings: "Settings"
@@ -2343,6 +2345,7 @@ function accessErrorFor(adminData, featureKey = "") {
     if (!adminData || adminData.access === false) {
         return "Your school's platform access has been disabled by the Super Admin. Please contact support.";
     }
+    if (featureKey === "fees" && adminData.features?.fees === undefined) featureKey = "payroll";
     if (featureKey && (adminData.features || {})[featureKey] === false) {
         return `${FEATURE_LABELS[featureKey] || "This"} access has been disabled for your school by the Super Admin.`;
     }
@@ -2542,7 +2545,7 @@ async function loginStudent(identifier, password, options = {}) {
         return { success: false, reason: "Student login record is linked to a different account. Contact admin to refresh this student's login." };
     }
     const adminData = await getAdminAccessData(cred.user.uid, student);
-    const accessReason = accessErrorFor(adminData);
+    const accessReason = accessErrorFor(adminData, "studentPortal");
     if (accessReason) {
         await signOut(auth).catch(() => {});
         return { success: false, reason: accessReason };
@@ -2662,7 +2665,7 @@ async function checkUserRoleAndRedirect(user) {
             const recoveredStudent = await findSignedInStudentRecord(user);
             if (recoveredStudent) {
                 const adminData = await getAdminAccessData(user.uid, recoveredStudent);
-                const accessReason = accessErrorFor(adminData);
+                const accessReason = accessErrorFor(adminData, "studentPortal");
                 if (accessReason) {
                     await signOut(auth).catch(() => {});
                     hideAuthGate();
@@ -2685,7 +2688,8 @@ async function checkUserRoleAndRedirect(user) {
         clearStudentSession();
         clearTeacherSession();
         const adminData = await getAdminAccessData(user.uid, data);
-        const accessReason = accessErrorFor(adminData || data, role === "admin" ? "dashboard" : "");
+        const roleFeature = { admin: "dashboard", teacher: "teachers", student: "studentPortal", parent: "studentPortal", librarian: "library", accountant: "payroll", driver: "transport" }[role] || "";
+        const accessReason = accessErrorFor(adminData || data, roleFeature);
         if (accessReason) {
             await signOut(auth).catch(() => {});
             hideAuthGate();

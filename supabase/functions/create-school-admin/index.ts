@@ -1,3 +1,5 @@
+import { planFeatures } from "../_shared/plan-policy.ts";
+
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const SUPER_ADMIN_EMAIL = "anshbajpai4@gmail.com";
@@ -301,7 +303,6 @@ Deno.serve(async (req) => {
     const logoUrl = cleanText(payload.logoUrl);
     const schoolLogoUrl = cleanText(payload.schoolLogoUrl || logoUrl);
     const logoPublicId = cleanText(payload.logoPublicId);
-    const features = payload.features && typeof payload.features === "object" ? payload.features : {};
     const rawSubscription = payload.subscription && typeof payload.subscription === "object" ? payload.subscription as Record<string, unknown> : {};
     const expiresAt = cleanText(rawSubscription.expiresAt);
     const subscription = {
@@ -309,6 +310,8 @@ Deno.serve(async (req) => {
       status: "active",
       expiresAt,
     };
+    if (!["Starter", "Growth", "Enterprise"].includes(subscription.plan)) return jsonResponse({ error: "Invalid subscription plan" }, 400);
+    const features = planFeatures(subscription.plan);
 
     if (!schoolName || !adminName || !email || !password) {
       return jsonResponse({ error: "Please fill all fields" }, 400);

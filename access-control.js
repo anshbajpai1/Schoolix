@@ -32,14 +32,14 @@ const FEATURE_BY_PAGE = {
   "teachers.html": "teachers",
   "staff-management.html": "teachers",
   "teacher-profile.html": "teachers",
-  "teacher-dashboard.html": "dashboard",
-  "fees-report.html": "payroll",
+  "teacher-dashboard.html": "teachers",
+  "fees-report.html": "fees",
+  "school-accounts.html": "fees",
   "accountant-dashboard.html": "payroll",
   "accountant-qr-checkin.html": "payroll",
   "accountant-attendance.html": "payroll",
   "accountant-salary.html": "payroll",
   "accountant-management.html": "payroll",
-  "school-accounts.html": "payroll",
   "library-dashboard.html": "library",
   "library-management.html": "library",
   "library-qr-checkin.html": "library",
@@ -50,7 +50,7 @@ const FEATURE_BY_PAGE = {
   "student-notices.html": "announcements",
   "teacher-notices.html": "announcements",
   "accountant-notices.html": "announcements",
-  "student-dashboard.html": "dashboard",
+  "student-dashboard.html": "studentPortal",
   "driver-dashboard.html": "transport",
   "reports.html": "reports",
   "reportcards.html": "reports",
@@ -67,6 +67,7 @@ const FEATURE_LABELS = {
   students: "Students",
   attendance: "Attendance",
   payroll: "Payroll",
+  fees: "Fees",
   library: "Library",
   timetable: "Timetable",
   transport: "Transport",
@@ -85,8 +86,8 @@ const CARD_FEATURES = {
     "generate-tc.html": "reports",
     "reportcards.html": "reports",
     "admin-timetable.html": "timetable",
-    "fees-report.html": "payroll",
-    "school-accounts.html": "payroll",
+    "fees-report.html": "fees",
+    "school-accounts.html": "fees",
     "library-management.html": "library",
     "vehicle-management.html": "transport",
     "notifications.html": "announcements",
@@ -113,6 +114,7 @@ function redirectToLogin(message) {
 
 function featureEnabled(adminData, featureKey) {
   if (!featureKey) return true;
+  if (featureKey === "fees" && adminData.features?.fees === undefined) return adminData.features?.payroll !== false;
   return (adminData.features || {})[featureKey] !== false;
 }
 
@@ -581,7 +583,7 @@ async function guardStudentSession() {
   }
   const userData = await getUserData(session.uid || session.studentId);
   const adminData = await getAdminDataFor(session.uid || session.studentId, userData || session);
-  const reason = blockReason(adminData, "");
+  const reason = blockReason(adminData, currentPage().startsWith("teacher-") ? "teachers" : currentPage() === "driver-dashboard.html" ? "transport" : "studentPortal");
   if (reason) {
     localStorage.removeItem("schoolixStudentSession");
     redirectToLogin(reason);
@@ -606,6 +608,13 @@ window.addEventListener("schoolix:student-session-ready", (event) => {
 onAuthStateChanged(auth, async (user) => {
   if (SELF_MANAGED_SESSION_PAGES.has(currentPage())) {
     if (user) {
+      try {
+        const data = await getUserData(user.uid);
+        const school = await getAdminDataFor(user.uid, data);
+        const feature = currentPage().startsWith("teacher-") ? "teachers" : currentPage() === "driver-dashboard.html" ? "transport" : "studentPortal";
+        const reason = blockReason(school, feature);
+        if (reason) { await signOut(auth); redirectToLogin(reason); return; }
+      } catch (e) { console.warn("Unable to confirm portal access", e); }
       try { await window.SchoolixNotificationRegistration?.registerToken?.(); } catch (e) { console.warn("Pending phone notification registration failed:", e); }
     } else {
       try { await guardStudentSession(); } catch (e) { console.warn("Student notification session sync failed:", e); }
