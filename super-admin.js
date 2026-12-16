@@ -386,9 +386,12 @@ window.signup = async () => {
       return;
     }
 
-    // The provisioning service applies the selected plan permissions.
+    // Match the provisioning service when creating the local school records.
     const defaultFeatures = {};
-    FEATURES.forEach(f => defaultFeatures[f.key] = true);
+    const enabled = plan === "Enterprise" ? FEATURES.map(f => f.key) : plan === "Growth"
+      ? ["dashboard", "students", "fees", "teachers", "studentPortal", "attendance", "timetable", "reports", "announcements", "settings"]
+      : ["dashboard", "students", "fees"];
+    FEATURES.forEach(f => defaultFeatures[f.key] = enabled.includes(f.key));
 
     const logoUpload = await uploadSchoolLogo(logoFile, schoolName);
     const token = await auth.currentUser?.getIdToken(true);
