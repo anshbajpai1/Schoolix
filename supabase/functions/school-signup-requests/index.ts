@@ -12,6 +12,18 @@ const respond = (body: unknown, status = 200) => new Response(JSON.stringify(bod
 const clean = (value: unknown, max = 200) => String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 const serviceHeaders = { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, "Content-Type": "application/json" };
 
+class BrevoDeliveryError extends Error {}
+
+async function checkBrevoResponse(response: Response, apiKey: string) {
+  if (response.ok) return;
+  const body = await response.json().catch(() => ({}));
+  const safeMessage = String(body.message || "Request rejected")
+    .replaceAll(apiKey, "[redacted]").replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+    .replace(/[\r\n]+/g, " ").slice(0, 200);
+  console.error("Brevo transactional API rejected request", response.status, safeMessage);
+  throw new BrevoDeliveryError(`Brevo (${response.status}): ${safeMessage}`);
+}
+
 function randomToken() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)))
     .map((byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -49,7 +61,7 @@ async function sendVerificationEmail(email: string, ownerName: string, schoolNam
       htmlContent: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:28px;color:#172b4d"><h1 style="font-size:24px">Verify your email</h1><p>Hello ${escapeHtml(ownerName)},</p><p>Confirm your email for <strong>${escapeHtml(schoolName)}</strong> so the Schoolix team can review your request.</p><p><a href="${escapeHtml(link)}" style="display:inline-block;padding:13px 18px;background:#2255bb;color:#fff;text-decoration:none;border-radius:6px">Verify email</a></p><p>This link expires in 48 hours. Sign in to track your application. School access starts after approval.</p></div>`,
     }),
   });
-  if (!response.ok) throw new Error(`Verification email failed (${response.status})`);
+  await checkBrevoResponse(response, apiKey);
 }
 
 async function sendDecisionEmail(request: Record<string, any>) {
@@ -69,7 +81,7 @@ async function sendDecisionEmail(request: Record<string, any>) {
       htmlContent: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:28px;color:#172b4d"><h1 style="font-size:24px">${escapeHtml(title)}</h1><p>Hello ${escapeHtml(clean(request.owner_name))},</p><p><strong>${escapeHtml(clean(request.school_name))}</strong></p><p>${escapeHtml(detail).replace(/\n/g, "<br>")}</p><p><a href="https://schoolixerp.netlify.app/" style="display:inline-block;padding:12px 18px;background:#2255bb;color:white;text-decoration:none;border-radius:6px">Sign in to Schoolix</a></p></div>`,
     }),
   });
-  if (!response.ok) throw new Error(`Decision email failed (${response.status})`);
+  await checkBrevoResponse(response, apiKey);
 }
 
 async function rest(path: string, init: RequestInit = {}) {
@@ -243,7 +255,7 @@ Deno.serve(async (req) => {
             email_verification_expires_at: request.email_verification_expires_at,
           }),
         }).catch((restoreError) => console.error("Verification token restore failed", restoreError));
-        return respond({ error: "Email delivery is unavailable. Check the Brevo API key and sender configuration, then retry." }, 503);
+        return respond({ error: error instanceof BrevoDeliveryError ? error.message : "Email delivery is temporarily unavailable. Please retry." }, 503);
       }
       return respond({ success: true });
     }
@@ -258,7 +270,7 @@ Deno.serve(async (req) => {
       try { await sendDecisionEmail(request); }
       catch (error) {
         console.error("Decision email resend failed", error);
-        return respond({ error: "Email delivery is unavailable. Check the Brevo API key and sender configuration, then retry." }, 503);
+        return respond({ error: error instanceof BrevoDeliveryError ? error.message : "Email delivery is temporarily unavailable. Please retry." }, 503);
       }
       return respond({ success: true });
     }
