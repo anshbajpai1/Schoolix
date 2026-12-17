@@ -52,6 +52,26 @@ async function sendVerificationEmail(email: string, ownerName: string, schoolNam
   if (!response.ok) throw new Error(`Verification email failed (${response.status})`);
 }
 
+async function sendDecisionEmail(request: Record<string, any>) {
+  const apiKey = Deno.env.get("BREVO_API_KEY");
+  if (!apiKey) throw new Error("Email service is not configured");
+  const rejected = request.status === "rejected";
+  const title = rejected ? "Your Schoolix request was declined" : "Your Schoolix school is approved";
+  const reason = rejected ? clean(request.review_note, 1000) : "";
+  const detail = rejected
+    ? `Reason: ${reason || "Please contact Schoolix support for details."}\nYou can sign in to view your application status or contact schoolixteam@gmail.com for help.`
+    : "Your school workspace is ready. Sign in with the password you chose when applying.";
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST", headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      sender: { name: "Schoolix", email: "schoolixteam@gmail.com" }, to: [{ email: request.email }],
+      subject: title, textContent: `Hello ${request.owner_name},\n\n${request.school_name}\n${detail}\n\nhttps://schoolixerp.netlify.app/`,
+      htmlContent: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:28px;color:#172b4d"><h1 style="font-size:24px">${escapeHtml(title)}</h1><p>Hello ${escapeHtml(clean(request.owner_name))},</p><p><strong>${escapeHtml(clean(request.school_name))}</strong></p><p>${escapeHtml(detail).replace(/\n/g, "<br>")}</p><p><a href="https://schoolixerp.netlify.app/" style="display:inline-block;padding:12px 18px;background:#2255bb;color:white;text-decoration:none;border-radius:6px">Sign in to Schoolix</a></p></div>`,
+    }),
+  });
+  if (!response.ok) throw new Error(`Decision email failed (${response.status})`);
+}
+
 async function rest(path: string, init: RequestInit = {}) {
   if (!SUPABASE_URL || !SERVICE_KEY) throw new Error("Service configuration missing");
   const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -87,20 +107,6 @@ async function authenticatedUser(req: Request) {
   return response.ok && user.id ? { id: String(user.id), email: clean(user.email).toLowerCase() } : null;
 }
 
-async function removeRejectedOwner(request: Record<string, any>) {
-  if (!request?.auth_uid) return true;
-  const uid = String(request.auth_uid);
-  const response = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${uid}`, { headers: serviceHeaders });
-  if (response.status === 404) return true;
-  const account = await response.json().catch(() => ({}));
-  if (!response.ok || clean(account.app_metadata?.signupRequestId) !== request.id
-    || clean(account.email).toLowerCase() !== clean(request.email).toLowerCase()) return false;
-  const deleted = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${uid}`, {
-    method: "DELETE", headers: serviceHeaders,
-  });
-  return deleted.ok || deleted.status === 404;
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method === "GET") {
@@ -108,12 +114,12 @@ Deno.serve(async (req) => {
       const token = new URL(req.url).searchParams.get("verify") || "";
       if (!/^[0-9a-f]{64}$/i.test(token)) return verificationPage("This verification link is invalid.", false);
       const hash = await hashToken(token);
-      const rows = await rest(`school_signup_requests?email_verification_hash=eq.${hash}&status=eq.pending&select=id,email_verification_expires_at&limit=1`);
+      const rows = await rest(`school_signup_requests?email_verification_hash=eq.${hash}&status=in.(pending,rejected)&select=id,email_verification_expires_at&limit=1`);
       const request = rows[0];
       if (!request || new Date(request.email_verification_expires_at).getTime() <= Date.now()) {
         return verificationPage("This verification link has expired or was already used.", false);
       }
-      const verified = await rest(`school_signup_requests?id=eq.${request.id}&status=eq.pending&email_verification_hash=eq.${hash}`, {
+      const verified = await rest(`school_signup_requests?id=eq.${request.id}&status=in.(pending,rejected)&email_verification_hash=eq.${hash}`, {
         method: "PATCH", headers: { Prefer: "return=representation" },
         body: JSON.stringify({
           email_verified_at: new Date().toISOString(),
@@ -214,11 +220,11 @@ Deno.serve(async (req) => {
     if (action === "resendVerification") {
       const id = clean(body.id, 40);
       if (!/^[0-9a-f-]{36}$/i.test(id)) return respond({ error: "Invalid request." }, 400);
-      const rows = await rest(`school_signup_requests?id=eq.${id}&status=eq.pending&select=*&limit=1`);
+      const rows = await rest(`school_signup_requests?id=eq.${id}&status=in.(pending,rejected)&select=*&limit=1`);
       const request = rows[0];
       if (!request || request.email_verified_at) return respond({ error: "Email is already verified or request is no longer pending." }, 409);
       const token = randomToken();
-      await rest(`school_signup_requests?id=eq.${id}&status=eq.pending`, {
+      await rest(`school_signup_requests?id=eq.${id}&status=in.(pending,rejected)`, {
         method: "PATCH", body: JSON.stringify({
           email_verification_hash: await hashToken(token),
           email_verification_expires_at: new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
@@ -227,17 +233,21 @@ Deno.serve(async (req) => {
       await sendVerificationEmail(clean(request.email), clean(request.owner_name), clean(request.school_name), token);
       return respond({ success: true });
     }
-    if (action === "cleanupRejected") {
+    if (action === "resendDecision") {
       const id = clean(body.id, 40);
       if (!/^[0-9a-f-]{36}$/i.test(id)) return respond({ error: "Invalid request." }, 400);
-      const rows = await rest(`school_signup_requests?id=eq.${id}&status=eq.rejected&select=*&limit=1`);
-      if (!rows[0]) return respond({ error: "Rejected request not found." }, 404);
-      const cleaned = await removeRejectedOwner(rows[0]);
-      return cleaned ? respond({ success: true }) : respond({ error: "Could not release the pending login. Try again." }, 500);
+      const rows = await rest(`school_signup_requests?id=eq.${id}&select=*&limit=1`);
+      const request = rows[0];
+      if (!request || !(request.status === "rejected" || (request.status === "approved" && request.activated_at))) {
+        return respond({ error: "No completed decision is available to send." }, 409);
+      }
+      await sendDecisionEmail(request);
+      return respond({ success: true });
     }
     if (action === "approve" || action === "reject") {
       const id = clean(body.id, 40);
       if (!/^[0-9a-f-]{36}$/i.test(id)) return respond({ error: "Invalid request." }, 400);
+      if (action === "reject" && !clean(body.note, 1000)) return respond({ error: "Enter a reason for rejection." }, 400);
       const update: Record<string, unknown> = {
         status: action === "approve" ? "approved" : "rejected",
         reviewed_by: caller.id, reviewed_at: new Date().toISOString(),
@@ -267,7 +277,10 @@ Deno.serve(async (req) => {
       if (!rows.length) return respond({ error: "This request has already been reviewed." }, 409);
       if (action === "reject") {
         // Keep the restricted applicant login so the owner can read the decision.
-        return respond({ success: true, request: rows[0], cleanupPending: false });
+        let emailSent = false;
+        try { await sendDecisionEmail(rows[0]); emailSent = true; }
+        catch (error) { console.error("Rejection email failed", error); }
+        return respond({ success: true, request: rows[0], emailSent });
       }
       return respond({ success: true, request: rows[0] });
     }

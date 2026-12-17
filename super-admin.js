@@ -75,6 +75,25 @@ let selectedSignupRequestId = "";
 let requestRefreshTimer = null;
 let schoolLoadRequestId = 0;
 
+function prepareSignupRequest(item) {
+  if (view !== "create") {
+    location.href = "super-admin-create.html?request=" + encodeURIComponent(item.id);
+    return;
+  }
+  selectedSignupRequestId = item.id;
+  setRequestMode(true, Boolean(item.auth_uid));
+  ui.getElementById("schoolName").value = item.school_name;
+  ui.getElementById("adminName").value = item.owner_name;
+  ui.getElementById("email").value = item.email;
+  ui.getElementById("signupPlan").value = item.requested_plan;
+  ui.getElementById("signupExpiry").value = item.requested_expiry;
+  const context = ui.getElementById("selectedRequestContext");
+  context.classList.add("visible");
+  context.textContent = `${item.status === "rejected" ? "Reconsidering" : "Reviewing"} ${item.school_name}. Confirm the school details and licence before approving.${item.status === "rejected" && item.review_note ? ` Previous rejection reason: ${item.review_note}` : ""}`;
+  ui.querySelector(".form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  ui.getElementById("schoolName").focus();
+}
+
 function setRequestMode(enabled, ownerChosePassword = false) {
   ui.getElementById("manualPasswordField").style.display = enabled ? "none" : "";
   ui.getElementById("password").required = !enabled;
@@ -162,12 +181,12 @@ window.loadSignupRequests = async () => {
     const result = await requestAction("list");
     signupRequests = Array.isArray(result.requests) ? result.requests : [];
     const pending = signupRequests.filter(item => item.status === "pending");
-    if (selectedSignupRequestId && !pending.some(item => item.id === selectedSignupRequestId)) {
+    if (selectedSignupRequestId && !signupRequests.some(item => item.id === selectedSignupRequestId && ["pending", "rejected"].includes(item.status))) {
       selectedSignupRequestId = "";
       setRequestMode(false);
       ui.getElementById("selectedRequestContext").classList.remove("visible");
     }
-    const reviewed = signupRequests.filter(item => item.status !== "pending").slice(0, 8);
+    const reviewed = signupRequests.filter(item => item.status !== "pending");
     ui.getElementById("requestCount").textContent = `${pending.length} pending`;
     ui.getElementById("requestPendingMetric").textContent = pending.length;
     ui.getElementById("requestReadyMetric").textContent = pending.filter(item => !item.auth_uid || item.email_verified_at).length;
@@ -178,7 +197,7 @@ window.loadSignupRequests = async () => {
         <h3>${escapeHtml(item.school_name)}</h3>
         <div class="request-meta"><span>${escapeHtml(item.owner_name)}</span><span>${escapeHtml(item.email)}</span><span>${escapeHtml(item.phone)}</span><span>${escapeHtml(item.city)}, ${escapeHtml(item.state)}</span></div>
         <div class="request-details">Requested: <strong>${escapeHtml(item.requested_plan)}</strong> · validity until <strong>${escapeHtml(item.requested_expiry)}</strong>${item.student_count ? ` · ${escapeHtml(item.student_count)} students` : ""}<br>${escapeHtml(item.message || "")}</div>
-        <input class="request-note" id="requestNote-${item.id}" maxlength="1000" placeholder="Review note (optional)" aria-label="Review note for ${escapeHtml(item.school_name)}">
+        <input class="request-note" id="requestNote-${item.id}" maxlength="1000" placeholder="Rejection reason (required to reject)" aria-label="Rejection reason for ${escapeHtml(item.school_name)}">
         <div class="request-actions"><button class="request-approve" type="button" data-request-id="${item.id}" data-request-action="prepare" ${item.auth_uid && !item.email_verified_at ? "disabled title=\"Awaiting email verification\"" : ""}>Review & approve</button>${item.auth_uid && !item.email_verified_at ? `<button type="button" data-request-id="${item.id}" data-request-action="resendVerification">Resend verification</button>` : ""}<button type="button" data-request-id="${item.id}" data-request-action="reject">Reject request</button></div>
       </article>`).join("") : `<div class="request-empty">No pending school requests.</div>`;
     list.querySelectorAll(".request-note").forEach(input => { input.value = draftNotes.get(input.id) || ""; });
@@ -187,11 +206,20 @@ window.loadSignupRequests = async () => {
         <span class="request-status ${item.status === "rejected" ? "rejected" : ""}">${escapeHtml(item.status)}</span>
         <h3>${escapeHtml(item.school_name)}</h3>
         <div class="request-meta"><span>${escapeHtml(item.owner_name)}</span><span>${escapeHtml(item.email)}</span><span>Validity: ${escapeHtml(item.approved_expiry || item.requested_expiry || "")}</span></div>
+        ${item.status === "rejected" ? `<div class="request-state-note"><strong>Rejection reason</strong><p>${escapeHtml(item.review_note || "No reason was recorded for this earlier decision.")}</p></div>` : ""}
         ${item.status === "approved" && item.auth_uid && item.activated_at ? `<div class="request-state-note">Owner password chosen at signup · access active</div>` : ""}
         ${item.status === "approved" && item.auth_uid && !item.activated_at ? `<div class="request-actions"><button type="button" data-review-action="activate" data-request-id="${item.id}">Finish account activation</button></div>` : ""}
         ${item.status === "approved" && !item.auth_uid && !item.password_set_at ? `<div class="request-actions"><button type="button" data-review-action="resend" data-request-id="${item.id}">Resend password setup</button></div>` : ""}
-        ${item.status === "rejected" && item.auth_uid ? `<div class="request-actions"><button type="button" data-review-action="cleanup" data-request-id="${item.id}">Release pending login</button></div>` : ""}
+        ${item.status === "rejected" ? `<div class="request-actions"><button type="button" class="request-approve" data-review-action="reconsider" data-request-id="${item.id}" ${item.auth_uid && !item.email_verified_at ? 'disabled title="Verify owner email first"' : ""}>Review & approve again</button>${item.auth_uid && !item.email_verified_at ? `<button type="button" data-review-action="verifyEmail" data-request-id="${item.id}">Resend verification</button>` : ""}<button type="button" data-review-action="decisionEmail" data-request-id="${item.id}">Resend decision email</button></div>` : ""}
+        ${item.status === "approved" && item.activated_at ? `<div class="request-actions"><button type="button" data-review-action="decisionEmail" data-request-id="${item.id}">Resend approval email</button></div>` : ""}
       </article>`).join("") : `<div class="request-empty">No reviewed requests yet.</div>`;
+    const requestedId = new URLSearchParams(location.search).get("request");
+    if (view === "create" && requestedId) {
+      const requested = signupRequests.find(item => item.id === requestedId && ["pending", "rejected"].includes(item.status));
+      history.replaceState(null, "", location.pathname);
+      if (requested) prepareSignupRequest(requested);
+      else showToast("This request is no longer available for approval.", "error");
+    }
   } catch (error) {
     list.innerHTML = `<div class="request-empty">${escapeHtml(error.message || "Unable to load requests.")}</div>`;
     ui.getElementById("reviewedRequestList").innerHTML = "";
@@ -201,8 +229,23 @@ window.loadSignupRequests = async () => {
 ui.getElementById("reviewedRequestList").addEventListener("click", async event => {
   const button = event.target.closest("button[data-review-action]");
   if (!button) return;
+  if (button.dataset.reviewAction === "reconsider") {
+    const item = signupRequests.find(request => request.id === button.dataset.requestId && request.status === "rejected");
+    if (item) prepareSignupRequest(item);
+    return;
+  }
   button.disabled = true;
   try {
+    if (button.dataset.reviewAction === "verifyEmail") {
+      await requestAction("resendVerification", { id: button.dataset.requestId });
+      showToast("Verification email sent.");
+      return;
+    }
+    if (button.dataset.reviewAction === "decisionEmail") {
+      await requestAction("resendDecision", { id: button.dataset.requestId });
+      showToast("Decision email sent.");
+      return;
+    }
     if (button.dataset.reviewAction === "cleanup") {
       await requestAction("cleanupRejected", { id: button.dataset.requestId });
       showToast("Pending login released.");
@@ -252,33 +295,24 @@ ui.getElementById("signupRequestList").addEventListener("click", async event => 
     return;
   }
   if (button.dataset.requestAction === "prepare") {
-    if (view !== "create") { location.href = "super-admin-create.html?request=" + encodeURIComponent(item.id); return; }
-    selectedSignupRequestId = item.id;
-    setRequestMode(true, Boolean(item.auth_uid));
-    ui.getElementById("schoolName").value = item.school_name;
-    ui.getElementById("adminName").value = item.owner_name;
-    ui.getElementById("email").value = item.email;
-    ui.getElementById("signupPlan").value = item.requested_plan;
-    ui.getElementById("signupExpiry").value = item.requested_expiry;
-    const context = ui.getElementById("selectedRequestContext");
-    context.classList.add("visible");
-    context.textContent = item.auth_uid
-      ? `Preparing ${item.school_name}. Owner requested ${item.requested_plan} until ${item.requested_expiry} and has already chosen a password. Confirm the details, then approve to activate their login.`
-      : `Preparing ${item.school_name}. Owner requested ${item.requested_plan} until ${item.requested_expiry}. Confirm the details, then approve. The owner will choose their password through a secure setup link.`;
-    ui.querySelector(".form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
-    ui.getElementById("schoolName").focus();
-    loadSignupRequests();
+    prepareSignupRequest(item);
   } else {
     button.disabled = true;
     try {
       const note = ui.getElementById(`requestNote-${item.id}`).value.trim();
+      if (!note) {
+        showToast("Enter a rejection reason first.", "error");
+        ui.getElementById(`requestNote-${item.id}`).focus();
+        button.disabled = false;
+        return;
+      }
       const review = await requestAction("reject", { id: item.id, note });
       if (selectedSignupRequestId === item.id) {
         selectedSignupRequestId = "";
         ui.getElementById("selectedRequestContext").classList.remove("visible");
         setRequestMode(false);
       }
-      showToast(review.cleanupPending ? "Request rejected. Release the pending login from reviewed requests." : "Request rejected.");
+      showToast(review.emailSent ? "Request rejected. Reason emailed to the school." : "Request rejected. Email failed; use Resend decision email.", review.emailSent ? "success" : "error");
       loadSignupRequests();
     } catch (error) { showToast(error.message, "error"); button.disabled = false; }
   }
@@ -460,7 +494,7 @@ window.signup = async () => {
     }
     showToast(requestId
       ? (result.passwordChosenAtSignup
-        ? `Approved ${schoolName}. Owner can sign in with their chosen password.`
+        ? (result.approvalEmailSent ? `Approved ${schoolName}. Approval email sent.` : `Approved ${schoolName}. Email failed; use Resend approval email.`)
         : (result.inviteSent ? `Approved ${schoolName}; password setup email sent.` : `Approved ${schoolName}; share the setup link below.`))
       : `Admin created for ${schoolName}`);
     ["schoolName","adminName","email","password"].forEach(id => ui.getElementById(id).value = "");

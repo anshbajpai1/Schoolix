@@ -362,9 +362,9 @@ Deno.serve(async (req) => {
     let signupRequest: Record<string, any> | null = null;
     if (requestId) {
       if (!/^[0-9a-f-]{36}$/i.test(requestId)) return jsonResponse({ error: "Invalid school request" }, 400);
-      const requests = await restRows(`school_signup_requests?id=eq.${requestId}&status=eq.pending&select=*&limit=1`);
+      const requests = await restRows(`school_signup_requests?id=eq.${requestId}&status=in.(pending,rejected)&select=*&limit=1`);
       signupRequest = requests[0] || null;
-      if (!signupRequest) return jsonResponse({ error: "This school request is no longer pending" }, 409);
+      if (!signupRequest) return jsonResponse({ error: "This school request cannot be approved again" }, 409);
       if (normalizeEmail(signupRequest.email) !== email) return jsonResponse({ error: "Request email does not match the school admin email" }, 409);
       if (signupRequest.auth_uid && !signupRequest.email_verified_at) {
         return jsonResponse({ error: "Owner must verify their email before approval" }, 409);
@@ -476,10 +476,10 @@ Deno.serve(async (req) => {
     }, "id");
 
     if (signupRequest && ownerChosePassword) {
-      const reviewed = await restRows(`school_signup_requests?id=eq.${requestId}&status=eq.pending`, {
+      const reviewed = await restRows(`school_signup_requests?id=eq.${requestId}&status=eq.${signupRequest.status}`, {
         method: "PATCH", headers: { Prefer: "return=representation" },
         body: JSON.stringify({
-          status: "approved", reviewed_by: caller.uid, reviewed_at: now,
+          status: "approved", reviewed_by: caller.uid, reviewed_at: now, review_note: null,
           provisioned_uid: uid, approved_plan: subscription.plan,
           approved_expiry: expiresAt,
         }),
@@ -512,10 +512,10 @@ Deno.serve(async (req) => {
           expires_at: new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
         }),
       });
-      const reviewed = await restRows(`school_signup_requests?id=eq.${requestId}&status=eq.pending`, {
+      const reviewed = await restRows(`school_signup_requests?id=eq.${requestId}&status=eq.${signupRequest.status}`, {
         method: "PATCH", headers: { Prefer: "return=representation" },
         body: JSON.stringify({
-          status: "approved", reviewed_by: caller.uid, reviewed_at: now,
+          status: "approved", reviewed_by: caller.uid, reviewed_at: now, review_note: null,
           provisioned_uid: uid, approved_plan: subscription.plan,
           approved_expiry: expiresAt,
         }),
