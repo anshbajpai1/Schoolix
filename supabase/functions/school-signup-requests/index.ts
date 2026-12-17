@@ -17,7 +17,12 @@ class BrevoDeliveryError extends Error {}
 async function checkBrevoResponse(response: Response, apiKey: string) {
   if (response.ok) return;
   const body = await response.json().catch(() => ({}));
-  const safeMessage = String(body.message || "Request rejected")
+  const providerMessage = String(body.message || "Request rejected");
+  if (/unrecogni[sz]ed IP|unauthori[sz]ed IP|IP address.*(blocked|not authori[sz]ed)/i.test(providerMessage)) {
+    console.error("Brevo transactional API blocked the server's outbound IP", response.status);
+    throw new BrevoDeliveryError("Brevo blocked the server's outbound IP. Check Brevo Security > Authorized IPs. Supabase Edge IPs can change, so reliable sending needs a fixed-IP mail relay.");
+  }
+  const safeMessage = providerMessage
     .replaceAll(apiKey, "[redacted]").replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
     .replace(/[\r\n]+/g, " ").slice(0, 200);
   console.error("Brevo transactional API rejected request", response.status, safeMessage);
