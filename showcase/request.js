@@ -37,9 +37,11 @@ if (form) {
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.error || "Unable to send your request. Please try again.");
       form.reset();
-      status.className = "form-status success";
+      status.className = result.emailSent === false ? "form-status error" : "form-status success";
       const reference = result.requestId ? ` Reference: ${String(result.requestId).slice(0, 8).toUpperCase()}.` : "";
-      status.textContent = `Request received.${reference} Check your email and verify it. After super admin approval, sign in with the password you chose.`;
+      status.textContent = result.emailSent === false
+        ? `Request saved.${reference} The verification email could not be sent. Contact schoolixteam@gmail.com to request another verification email.`
+        : `Request received.${reference} Check your email and verify it. After super admin approval, sign in with the password you chose.`;
     } catch (error) {
       status.className = "form-status error";
       status.textContent = error.message || "Unable to send your request. Please try again.";

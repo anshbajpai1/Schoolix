@@ -191,7 +191,6 @@ Deno.serve(async (req) => {
             auth_uid: authUid, password_selected_at: new Date().toISOString(),
           }),
         });
-        await sendVerificationEmail(email, ownerName, schoolName, verificationToken);
       } catch (error) {
         if (authUid) await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${authUid}`, {
           method: "DELETE", headers: serviceHeaders,
@@ -201,7 +200,11 @@ Deno.serve(async (req) => {
         const status = (error as Error & { status?: number }).status || 500;
         return respond({ error: status === 409 ? (error as Error).message : "Could not submit your request. Please try again." }, status);
       }
-      return respond({ success: true, requestId, verificationRequired: true }, 201);
+      // Keep the application and restricted login if the mail provider is unavailable.
+      let emailSent = false;
+      try { await sendVerificationEmail(email, ownerName, schoolName, verificationToken); emailSent = true; }
+      catch (error) { console.error("Verification email failed", error); }
+      return respond({ success: true, requestId, verificationRequired: true, emailSent }, 201);
     }
     if (action === "myStatus") {
       const caller = await authenticatedUser(req);
@@ -224,13 +227,24 @@ Deno.serve(async (req) => {
       const request = rows[0];
       if (!request || request.email_verified_at) return respond({ error: "Email is already verified or request is no longer pending." }, 409);
       const token = randomToken();
+      const tokenHash = await hashToken(token);
       await rest(`school_signup_requests?id=eq.${id}&status=in.(pending,rejected)`, {
         method: "PATCH", body: JSON.stringify({
-          email_verification_hash: await hashToken(token),
+          email_verification_hash: tokenHash,
           email_verification_expires_at: new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
         }),
       });
-      await sendVerificationEmail(clean(request.email), clean(request.owner_name), clean(request.school_name), token);
+      try { await sendVerificationEmail(clean(request.email), clean(request.owner_name), clean(request.school_name), token); }
+      catch (error) {
+        console.error("Verification email resend failed", error);
+        await rest(`school_signup_requests?id=eq.${id}&email_verification_hash=eq.${tokenHash}`, {
+          method: "PATCH", body: JSON.stringify({
+            email_verification_hash: request.email_verification_hash,
+            email_verification_expires_at: request.email_verification_expires_at,
+          }),
+        }).catch((restoreError) => console.error("Verification token restore failed", restoreError));
+        return respond({ error: "Email delivery is unavailable. Check the Brevo API key and sender configuration, then retry." }, 503);
+      }
       return respond({ success: true });
     }
     if (action === "resendDecision") {
@@ -241,7 +255,11 @@ Deno.serve(async (req) => {
       if (!request || !(request.status === "rejected" || (request.status === "approved" && request.activated_at))) {
         return respond({ error: "No completed decision is available to send." }, 409);
       }
-      await sendDecisionEmail(request);
+      try { await sendDecisionEmail(request); }
+      catch (error) {
+        console.error("Decision email resend failed", error);
+        return respond({ error: "Email delivery is unavailable. Check the Brevo API key and sender configuration, then retry." }, 503);
+      }
       return respond({ success: true });
     }
     if (action === "approve" || action === "reject") {
