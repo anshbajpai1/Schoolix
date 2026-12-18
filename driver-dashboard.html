@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi-Latn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Driver Dashboard - Schoolix</title>
+<title>Driver ka panel - Schoolix</title>
 <link rel="stylesheet" href="schoolix-app.css">
 <style>
 body { margin:0; font-family:"Segoe UI",sans-serif; background:#f4f7fb; color:#0f172a; }
@@ -15,7 +15,7 @@ h1 { margin:0; font-size:24px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
 .metric { border:1px solid #e2e8f0; border-radius:8px; padding:14px; background:#f8fafc; }
 .metric strong { display:block; font-size:12px; color:#64748b; text-transform: none; letter-spacing: 0; margin-bottom:6px; }
-.metric span { font-weight:700; font-size:17px; }
+.metric span { display:block; font-weight:700; font-size:17px; line-height:1.35; overflow-wrap:anywhere; }
 .badge { display:inline-flex; align-items:center; gap:7px; border-radius:3px; padding:7px 11px; font-weight:800; font-size:12px; }
 .badge.on { background:#dcfce7; color:#166534; }
 .badge.off { background:#fee2e2; color:#991b1b; }
@@ -73,33 +73,33 @@ button:disabled { opacity:.48; cursor:not-allowed; box-shadow:none; }
 <main class="driver-shell">
   <section class="panel top">
     <div>
-      <h1>Driver Dashboard</h1>
-      <p class="muted">Tracking is controlled by the school administrator.</p>
+      <h1>Driver ka panel</h1>
+      <p class="muted">Apni gaadi ki location aur trip ki jaankari yahan dekhein. Tracking school admin shuru aur band karte hain.</p>
     </div>
-    <button class="secondary" id="logoutBtn">Logout</button>
+    <button class="secondary" id="logoutBtn">Log out</button>
   </section>
 
   <section class="panel permission" id="permissionPanel" hidden>
-    <h2 style="margin:0 0 8px;font-size:18px;">Location Permission Required</h2>
-    <p class="muted">Schoolix needs your location while you are driving so your assigned school vehicle can be tracked when the administrator activates a trip.</p>
-    <button id="grantPermissionBtn">Grant Location Permission</button>
+    <h2 style="margin:0 0 8px;font-size:18px;">Location ki permission dein</h2>
+    <p class="muted">Admin jab trip shuru karein, tab gaadi ki live location dikhane ke liye phone ki location permission chahiye.</p>
+    <button id="grantPermissionBtn">Location permission dein</button>
   </section>
 
   <section class="panel">
     <div class="grid">
-      <div class="metric"><strong>Driver</strong><span id="driverName">Loading...</span></div>
-      <div class="metric"><strong>Vehicle</strong><span id="vehicleNumber">-</span></div>
-      <div class="metric"><strong>Trip Status</strong><span id="tripStatus">-</span></div>
-      <div class="metric"><strong>Location Tracking</strong><span id="trackingStatus" class="badge off">OFF</span></div>
-      <div class="metric"><strong>GPS</strong><span id="gpsStatus">Checking...</span></div>
-      <div class="metric"><strong>Last Location Update</strong><span id="lastUpdate">-</span></div>
+      <div class="metric"><strong>Driver ka naam</strong><span id="driverName">Naam aa raha hai...</span></div>
+      <div class="metric"><strong>Gaadi number</strong><span id="vehicleNumber">-</span></div>
+      <div class="metric"><strong>Trip</strong><span id="tripStatus">-</span></div>
+      <div class="metric"><strong>Live location</strong><span id="trackingStatus" class="badge off">Band</span></div>
+      <div class="metric"><strong>Phone ka GPS</strong><span id="gpsStatus">Check ho raha hai...</span></div>
+      <div class="metric"><strong>Location kab bheji</strong><span id="lastUpdate">-</span></div>
     </div>
   </section>
 
   <section class="panel">
-    <h2 style="margin:0 0 12px;font-size:18px;">Assigned Vehicle</h2>
+    <h2 style="margin:0 0 12px;font-size:18px;">Aapki gaadi ki location</h2>
     <div class="map" id="driverMap"></div>
-    <p class="muted" id="driverNote">No start or stop controls are available on driver accounts.</p>
+    <p class="muted" id="driverNote">Trip shuru ya band karne ke liye school admin se baat karein.</p>
   </section>
 </main>
 
@@ -116,15 +116,15 @@ const state = { user: null, profile: null, activeTrip: null, watchId: null, last
 
 function setText(id, value) { $(id).textContent = value || "-"; }
 function setTracking(on) {
-  $("trackingStatus").textContent = on ? "ON" : "OFF";
+  $("trackingStatus").textContent = on ? "Chalu" : "Band";
   $("trackingStatus").className = `badge ${on ? "on" : "off"}`;
-  setText("tripStatus", on ? "ACTIVE" : "NOT ACTIVE");
+  setText("tripStatus", on ? "Chal rahi hai" : "Abhi shuru nahi hui");
 }
 function relativeTime(value) {
   if (!value) return "-";
   const seconds = Math.max(0, Math.round((Date.now() - new Date(value).getTime()) / 1000));
-  if (seconds < 60) return `${seconds} seconds ago`;
-  return `${Math.round(seconds / 60)} minutes ago`;
+  if (seconds < 60) return `${seconds} second pehle`;
+  return `${Math.round(seconds / 60)} minute pehle`;
 }
 function hasNativeBridge() { return Boolean(window.SchoolixNativeLocation?.startTracking); }
 async function locationPermissionReady() {
@@ -142,7 +142,7 @@ async function locationPermissionReady() {
 async function updatePermissionUi() {
   const ready = await locationPermissionReady();
   $("permissionPanel").hidden = ready;
-  setText("gpsStatus", ready ? "Connected" : "Permission needed");
+  setText("gpsStatus", ready ? "Permission mil gayi" : "Permission chahiye");
   return ready;
 }
 function stopBrowserWatch() {
@@ -157,7 +157,7 @@ function stopTracking() {
   setTracking(false);
   $("logoutBtn").disabled = false;
   $("logoutBtn").title = "";
-  setText("driverNote", "Tracking is controlled by the school administrator. Logout is available when tracking is OFF.");
+  setText("driverNote", "Trip school admin shuru ya band karte hain. Trip band hone par aap log out kar sakte hain.");
 }
 async function sendBrowserLocation(position) {
   if (!state.profile?.vehicle) return;
@@ -176,7 +176,7 @@ async function sendBrowserLocation(position) {
     driver: `${state.profile.name || "You"} - You are here`,
     status: "live"
   });
-  setText("gpsStatus", "GPS connected");
+  setText("gpsStatus", "GPS chal raha hai");
   if (!state.activeTrip || Date.now() - state.lastUploadAt < 3000) return;
   state.lastUploadAt = Date.now();
   try {
@@ -192,25 +192,25 @@ async function sendBrowserLocation(position) {
       updated_at: updatedAt
     });
     state.lastLocationAt = updatedAt;
-    setText("gpsStatus", "Live location shared");
-    setText("lastUpdate", "just now");
+    setText("gpsStatus", "Location bhej di gayi");
+    setText("lastUpdate", "Abhi");
   } catch (error) {
     console.warn("Live location upload failed", error);
-    setText("gpsStatus", "Upload retrying");
+    setText("gpsStatus", "Location dobara bhej rahe hain");
   }
 }
 
 function startBrowserWatch() {
   stopBrowserWatch();
   if (!navigator.geolocation) {
-    setText("gpsStatus", "GPS unavailable");
+    setText("gpsStatus", "GPS nahi mil raha");
     return;
   }
   navigator.geolocation.getCurrentPosition(sendBrowserLocation, () => {
-    setText("gpsStatus", "GPS unavailable");
+    setText("gpsStatus", "GPS nahi mil raha");
   }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
   state.watchId = navigator.geolocation.watchPosition(sendBrowserLocation, () => {
-    setText("gpsStatus", "GPS unavailable");
+    setText("gpsStatus", "GPS nahi mil raha");
   }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
 }
 
@@ -218,7 +218,7 @@ async function startTracking(trip) {
   state.activeTrip = trip;
   state.lastUploadAt = 0;
   $("logoutBtn").disabled = true;
-  $("logoutBtn").title = "Admin must stop location tracking before logout";
+  $("logoutBtn").title = "Log out ke liye admin se trip band karwaein";
   setTracking(true);
   const ready = await updatePermissionUi();
   if (state.lastPosition) sendBrowserLocation(state.lastPosition);
@@ -289,12 +289,12 @@ async function loadDriver() {
   if (!profile) profile = await fallbackDriverProfile(state.user);
   state.profile = profile;
   if (!profile) {
-    setText("driverName", "Driver profile not found");
-    setText("driverNote", "Admin se vehicle edit karke driver email/password save karwao, phir login retry karo.");
+    setText("driverName", "Driver ki jaankari nahi mili");
+    setText("driverNote", "School admin se apni gaadi aur login email check karwaein, phir dobara login karein.");
     return;
   }
   setText("driverName", profile.name);
-  setText("vehicleNumber", profile.vehicle?.vehicle_number || "Not assigned");
+  setText("vehicleNumber", profile.vehicle?.vehicle_number || "Gaadi nahi mili");
   state.map = await createVehicleMap($("driverMap"), { zoom: 15 });
   await updatePermissionUi();
   startBrowserWatch();
@@ -305,7 +305,11 @@ async function loadDriver() {
 }
 window.SchoolixNativeLocationStatus = {
   receiveStatus(payload = {}) {
-    setText("gpsStatus", payload.status || "Connected");
+    const nativeStatus = {
+      "live-location-shared": "Location bhej di gayi",
+      "location-upload-retrying": "Location dobara bhej rahe hain"
+    };
+    setText("gpsStatus", nativeStatus[payload.status] || "GPS chal raha hai");
     if (payload.updatedAt) setText("lastUpdate", relativeTime(payload.updatedAt));
   }
 };
@@ -316,7 +320,7 @@ $("grantPermissionBtn").addEventListener("click", async () => {
 });
 $("logoutBtn").addEventListener("click", async () => {
   if (state.activeTrip || state.nativeTripId || $("trackingStatus").classList.contains("on")) {
-    setText("driverNote", "Logout is locked while location tracking is ON. Ask the administrator to stop the trip first.");
+    setText("driverNote", "Trip chal rahi hai. Log out karne ke liye school admin se trip band karwaein.");
     return;
   }
   stopBrowserWatch();
@@ -329,7 +333,7 @@ onAuthStateChanged(auth, async (user) => {
   state.user = user;
   const userProfile = await findDriverUserProfile(user);
   if (!userProfile || String(userProfile.role || "").toLowerCase() !== "driver") {
-    alert("Access denied. Driver account required.");
+    alert("Yeh panel sirf driver login ke liye hai.");
     location.href = "index.html";
     return;
   }
